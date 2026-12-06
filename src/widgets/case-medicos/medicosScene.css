@@ -1,0 +1,417 @@
+.md-scene {
+  --loop: 18s;
+  --blue: #2563eb;
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  user-select: none;
+}
+.md-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #131316;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.md-dots {
+  display: flex;
+  gap: 5px;
+}
+.md-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: block;
+}
+.md-url {
+  flex: 1;
+  max-width: 200px;
+  margin: 0 auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  padding: 3px 10px;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+}
+.md-sample {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* бело-синяя CRM */
+.md-body {
+  display: flex;
+  height: 352px;
+  background: #f0f5fb;
+  color: #1e293b;
+}
+.md-side {
+  width: 110px;
+  flex: none;
+  background: linear-gradient(180deg, #1d4ed8, #1e40af);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.md-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+.md-logo i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  position: relative;
+  display: block;
+}
+.md-logo i::before,
+.md-logo i::after {
+  content: '';
+  position: absolute;
+  background: #1d4ed8;
+  left: 50%;
+  top: 50%;
+}
+.md-logo i::before {
+  width: 8px;
+  height: 2.5px;
+  transform: translate(-50%, -50%);
+}
+.md-logo i::after {
+  width: 2.5px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+}
+.md-nav {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 5px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.md-nav.on {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.md-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px;
+}
+.md-head {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+.md-tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: 12px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  padding: 2px;
+}
+.md-tab {
+  font-size: 9px;
+  font-weight: 550;
+  color: #64748b;
+  padding: 2.5px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.md-tab.on {
+  color: var(--blue);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.md-timer {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 500;
+  color: #64748b;
+  background: #e2e8f0;
+  border-radius: 5px;
+  padding: 2.5px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.md-timer b {
+  color: var(--blue);
+  font-weight: 650;
+}
+
+/* форма */
+.md-form {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 8px;
+  align-content: start;
+  overflow: hidden;
+}
+.md-field {
+  min-width: 0;
+}
+.md-field.wide {
+  grid-column: 1 / -1;
+}
+.md-field small {
+  display: block;
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 2.5px;
+  white-space: nowrap;
+}
+.md-input {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background: #fff;
+  border: 1px solid #dbe4f0;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 10px;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.md-input.textarea {
+  height: 34px;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+.md-input.select::after {
+  content: '▾';
+  margin-left: auto;
+  font-size: 8px;
+  color: #94a3b8;
+}
+/* значение поля «печатается» — в начале цикла пусто */
+.md-val {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+}
+.md-fill .md-val {
+  width: 0;
+  opacity: 0;
+  animation: md-fill var(--loop) steps(1, end) infinite;
+}
+/* каскад по порядку полей — каждое заполняется в свой момент */
+.md-field:nth-child(1) .md-val,
+.md-field:nth-child(1) .md-input {
+  animation-delay: 0.8s, 0.8s;
+}
+.md-field:nth-child(2) .md-val {
+  animation-delay: 2.1s;
+}
+.md-field:nth-child(3) .md-val {
+  animation-delay: 3.4s;
+}
+.md-field:nth-child(4) .md-val {
+  animation-delay: 4.7s;
+}
+.md-field:nth-child(5) .md-val {
+  animation-delay: 6s;
+}
+.md-field:nth-child(6) .md-val {
+  animation-delay: 7.3s;
+}
+.md-field:nth-child(7) .md-val {
+  animation-delay: 8.6s;
+}
+.md-field:nth-child(8) .md-val {
+  animation-delay: 9.9s;
+}
+.md-field:nth-child(9) .md-val {
+  animation-delay: 11.2s;
+}
+.md-field:nth-child(10) .md-val {
+  animation-delay: 12.5s;
+}
+@keyframes md-fill {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  3%,
+  92% {
+    width: auto;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+}
+/* подсветка активного поля */
+.md-input {
+  animation: md-focus var(--loop) infinite;
+  animation-delay: inherit;
+}
+.md-field:nth-child(1) .md-input {
+  animation-delay: 0.8s;
+}
+.md-field:nth-child(2) .md-input {
+  animation-delay: 2.1s;
+}
+.md-field:nth-child(3) .md-input {
+  animation-delay: 3.4s;
+}
+.md-field:nth-child(4) .md-input {
+  animation-delay: 4.7s;
+}
+.md-field:nth-child(5) .md-input {
+  animation-delay: 6s;
+}
+.md-field:nth-child(6) .md-input {
+  animation-delay: 7.3s;
+}
+.md-field:nth-child(7) .md-input {
+  animation-delay: 8.6s;
+}
+.md-field:nth-child(8) .md-input {
+  animation-delay: 9.9s;
+}
+.md-field:nth-child(9) .md-input {
+  animation-delay: 11.2s;
+}
+.md-field:nth-child(10) .md-input {
+  animation-delay: 12.5s;
+}
+@keyframes md-focus {
+  0%,
+  7% {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.14);
+  }
+  12%,
+  100% {
+    border-color: #dbe4f0;
+    box-shadow: none;
+  }
+}
+.md-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.md-submit {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  border-radius: 7px;
+  padding: 7px 16px;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+  animation: md-pulse var(--loop) infinite;
+  animation-delay: 13.6s;
+}
+@keyframes md-pulse {
+  0%,
+  6% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  10% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+  14%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+  }
+}
+.md-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 550;
+  color: #059669;
+  opacity: 0;
+  animation: md-saved var(--loop) infinite;
+}
+.md-saved i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #059669;
+  color: #fff;
+  font-size: 8px;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+}
+@keyframes md-saved {
+  0%,
+  79% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  82%,
+  95% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .md-side {
+    display: none;
+  }
+  .md-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .md-body {
+    height: 360px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-scene *,
+  .md-scene *::before,
+  .md-scene *::after {
+    animation: none !important;
+  }
+  .md-val {
+    width: auto !important;
+    opacity: 1 !important;
+  }
+  .md-saved {
+    opacity: 1;
+  }
+}

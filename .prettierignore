@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+coverage
+playwright-output
+public/*.pdf
+package-lock.json
+tsconfig.tsbuildinfo

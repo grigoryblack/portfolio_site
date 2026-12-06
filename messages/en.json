@@ -1,0 +1,335 @@
+{
+  "metadata": {
+    "title": "Grigory Druzhenkov — Fullstack Developer",
+    "description": "Grigory Druzhenkov — Fullstack, Frontend and AI-native developer with 5 years of experience. React, Next.js, TypeScript, Node.js. MarTech and CRM products at Callibri and Simple IT. End-to-end product development: from a blank page to a working service. Open to new opportunities.",
+    "keywords": [
+      "Grigory Druzhenkov",
+      "Григорий Друженьков",
+      "Druzhenkov",
+      "fullstack developer",
+      "full-stack developer",
+      "frontend developer",
+      "front-end developer",
+      "ai-native developer",
+      "react developer",
+      "next.js developer",
+      "typescript developer",
+      "node.js developer",
+      "developer yerevan",
+      "remote developer",
+      "martech",
+      "crm development",
+      "hire developer",
+      "senior frontend",
+      "senior fullstack"
+    ]
+  },
+  "nav": {
+    "cases": "Work",
+    "stack": "Stack",
+    "about": "About",
+    "contacts": "Contact",
+    "menu": "Menu"
+  },
+  "header": {
+    "cv": "CV",
+    "language": "Language",
+    "locale_ru": "RU",
+    "locale_en": "EN",
+    "name": "Grigory Druzhenkov"
+  },
+  "sections": {
+    "about": "About",
+    "work": "Work",
+    "stack": "Stack",
+    "contact": "Contact",
+    "work_sub": "Where I've worked",
+    "stack_sub": "What I work with",
+    "contact_sub": "Tell me about your project"
+  },
+  "hero": {
+    "role": "Fullstack Developer",
+    "contact": "Get in touch",
+    "name": "Grigory Druzhenkov",
+    "status": "Open to new opportunities",
+    "location": "Yerevan · UTC+4 · mostly European hours",
+    "about_status": "Open to senior engineering roles · available immediately",
+    "about_heading": "A one-person engineering team",
+    "about_text": "Full-stack and platform engineer. Five years turning blank pages into running services — with interfaces that feel well-made and the numbers to back it up. MarTech and CRM products with the teams at Callibri and Simple IT.",
+    "education": "UrFU · Applied Informatics · BSc, 2024",
+    "seo_heading_suffix": " — Grigory Druzhenkov, Fullstack, Frontend and AI-native developer"
+  },
+  "footer": {
+    "copyright": "© 2026 Grigory Druzhenkov",
+    "source": "source code"
+  },
+  "cases": {
+    "callibri": {
+      "navTitle": "Callibri",
+      "title": "Callibri",
+      "description": "A lead management platform: it collects calls, requests and client emails into a single window and shows which ads actually bring in sales. Two years as the key developer.",
+      "bullet1": "Led the redesign of the key Email Tracking product: React/TypeScript client side, support tickets down by 90%.",
+      "bullet2": "Complete refactoring and redesign of Multi-Tracking — better UX, support team workload down by 30%.",
+      "bullet3": "Interactive analytics dashboard from scratch with report export — clients build their own analytics, no managers involved.",
+      "scene_dashboard": "Leads journal",
+      "scene_sample": "demo",
+      "tag1": "lead management",
+      "tag2": "martech",
+      "tag3": "calltracking",
+      "stack1": "React",
+      "stack2": "TypeScript",
+      "stack3": "Redux Toolkit",
+      "scene_col_source": "Source",
+      "scene_col_campaign": "Campaign",
+      "scene_col_query": "Query",
+      "scene_col_type": "Type",
+      "scene_col_class": "Class",
+      "bullet4": "10+ tools added to the landing-pages admin panel — the content team launches campaigns faster.",
+      "bullet5": "Mentored new developers, ran code reviews and introduced Storybook to standardise UI components.",
+      "stack4": "Ruby",
+      "stack5": "PostgreSQL",
+      "site_label": "Visit site"
+    },
+    "simple-it": {
+      "navTitle": "Simple IT",
+      "title": "Simple IT",
+      "tag1": "iot",
+      "tag2": "telemetry",
+      "tag3": "teamlead",
+      "description": "Outsourced product development: equipment telemetry, logistics, conversion-driven services. Team lead on the SLOT project.",
+      "bullet1": "Team lead on SLOT: designed and implemented the NestJS backend — stable operation with 50+ concurrent TCP connections of telemetry equipment.",
+      "bullet2": "Optimised key funnels in the ChangeMe service — conversion grew by 15% over 3 months.",
+      "bullet3": "Admin panel for logistics management at VIS Group — automated manual routines and cut request processing time.",
+      "stack1": "React",
+      "stack2": "TypeScript",
+      "stack3": "NestJS",
+      "stack4": "PostgreSQL",
+      "stack5": "Docker",
+      "scene_title": "SLOT · telemetry",
+      "scene_col_device": "device",
+      "scene_col_channel": "channel",
+      "scene_col_packets": "packets",
+      "scene_col_status": "status",
+      "scene_online": "online",
+      "scene_sample": "demo",
+      "site_label": "Visit site"
+    },
+    "cablewalker": {
+      "navTitle": "CableWalker",
+      "title": "CableWalker",
+      "tag1": "drones",
+      "tag2": "realtime",
+      "tag3": "mvp",
+      "description": "Drones for power-line inspection. Built the control software MVP from scratch and took it all the way to industrial use.",
+      "bullet1": "Built the MVP of the desktop and mobile drone control software from scratch (Electron.js, Kotlin) — demoed to investors, then handed over to industrial operation.",
+      "bullet2": "Real-time drone↔operator data exchange over WebSocket: telemetry, coordinates, onboard system states.",
+      "bullet3": "Rewrote the corporate site from legacy to React — 99% SEO on Lighthouse, page loads 40% faster.",
+      "stack1": "React",
+      "stack2": "Electron",
+      "stack3": "Kotlin",
+      "stack4": "WebSocket",
+      "stack5": "FastAPI",
+      "scene_armed": "armed",
+      "scene_mode": "auto · line follow",
+      "scene_sample": "demo",
+      "site_label": "Visit site"
+    },
+    "medicos": {
+      "navTitle": "MEDICOS",
+      "title": "MEDICOS",
+      "tag1": "healthtech",
+      "tag2": "crm",
+      "tag3": "zero-to-one",
+      "description": "A clinic that needed its own CRM. Designed and deployed the system from scratch — the front desk stopped drowning in paper.",
+      "bullet1": "Custom CRM from scratch: automated patient records — registering a new patient now takes 25 minutes instead of 60.",
+      "bullet2": "All the React frontend in close work with the clinic staff — gathered requirements right at the front desk and from doctors.",
+      "bullet3": "Integrations with external services (laboratories) via REST API — no more manual data transfer.",
+      "bullet4": "Node.js and Spring Boot backend deployed to production — stable operation of the system.",
+      "stack1": "React",
+      "stack2": "Node.js",
+      "stack3": "Spring Boot",
+      "stack4": "MongoDB",
+      "stack5": "MUI",
+      "scene_title": "New patient",
+      "scene_submit": "Save",
+      "scene_saved": "Patient registered",
+      "scene_sample": "demo"
+    }
+  },
+  "stack": {
+    "card_hint": "pick a technology in the tree",
+    "groups": [
+      {
+        "label": "Frontend",
+        "items": [
+          {
+            "value": "react",
+            "label": "React",
+            "level": "core · 5+ yrs",
+            "desc": "My primary UI tool: Callibri products, the SLOT telemetry console, the MEDICOS CRM. Complex forms, realtime data, heavy-screen performance."
+          },
+          {
+            "value": "typescript",
+            "label": "TypeScript",
+            "level": "core · 5+ yrs",
+            "desc": "All production code strictly typed: API contracts, discriminated unions for state, type-safe forms and stores."
+          },
+          {
+            "value": "nextjs",
+            "label": "Next.js",
+            "level": "production",
+            "desc": "SSR/SSG sites including this portfolio: app router, i18n, load optimization. Raised CableWalker corporate site SEO to 99%."
+          },
+          {
+            "value": "redux",
+            "label": "Redux Toolkit",
+            "level": "production",
+            "desc": "State management across Callibri products: Multitracking and Email-tracking redesigns, caching, normalized stores."
+          },
+          {
+            "value": "tailwind",
+            "label": "Tailwind CSS",
+            "level": "production",
+            "desc": "Fast, consistent styling: design systems, responsiveness, animations. This entire site is built on Tailwind v4."
+          },
+          {
+            "value": "electron",
+            "label": "Electron",
+            "level": "production",
+            "desc": "CableWalker drone control station desktop app: MVP with realtime video and telemetry, shipped to industrial operation."
+          }
+        ]
+      },
+      {
+        "label": "Backend",
+        "items": [
+          {
+            "value": "nodejs",
+            "label": "Node.js",
+            "level": "production",
+            "desc": "REST APIs and services for the MEDICOS CRM: laboratory integrations, patient data processing."
+          },
+          {
+            "value": "nestjs",
+            "label": "NestJS",
+            "level": "production",
+            "desc": "Backend of the SLOT platform as team lead: 50+ concurrent TCP device connections, realtime telemetry."
+          },
+          {
+            "value": "rails",
+            "label": "Ruby on Rails",
+            "level": "production",
+            "desc": "Maintained and evolved the Callibri backend: analytics dashboard APIs, report export."
+          },
+          {
+            "value": "spring",
+            "label": "Spring Boot",
+            "level": "production",
+            "desc": "Part of the MEDICOS CRM backend stack in production: clinic integration services."
+          },
+          {
+            "value": "postgresql",
+            "label": "PostgreSQL",
+            "level": "production",
+            "desc": "Primary database in every project: schema design, analytics query optimization, migrations."
+          }
+        ]
+      },
+      {
+        "label": "Infrastructure & tools",
+        "items": [
+          {
+            "value": "docker",
+            "label": "Docker",
+            "level": "production",
+            "desc": "Containerized SLOT and CRM services: reproducible environments, deployment on customer servers."
+          },
+          {
+            "value": "git",
+            "label": "Git",
+            "level": "core",
+            "desc": "Branching, code review, mentoring: established the review process in the Simple IT team."
+          },
+          {
+            "value": "storybook",
+            "label": "Storybook",
+            "level": "introduced at Callibri",
+            "desc": "Introduced Storybook to standardize UI components at Callibri — a single catalog for design and development."
+          },
+          {
+            "value": "ai",
+            "label": "AI tools",
+            "level": "daily driver",
+            "desc": "Agentic AI tools in everyday development: Claude, GPT and Copilot for code generation, reviews, test writing and legacy analysis. They speed up the routine — architecture and decisions stay mine."
+          }
+        ]
+      }
+    ]
+  },
+  "roadmap": {
+    "items": [
+      {
+        "meta": "Sep 2024 — Nov 2026",
+        "label": "Callibri"
+      },
+      {
+        "meta": "Jan — Aug 2024",
+        "label": "Simple IT"
+      },
+      {
+        "meta": "Feb 2023 — Aug 2024",
+        "label": "CableWalker"
+      },
+      {
+        "meta": "Aug 2021 — Dec 2022",
+        "label": "MEDICOS"
+      }
+    ],
+    "pipeline": [
+      {
+        "label": "analysis",
+        "caption": "requirements, cases",
+        "caption2": "before any code"
+      },
+      {
+        "label": "contracts",
+        "caption": "typescript types",
+        "caption2": "at every seam"
+      },
+      {
+        "label": "code",
+        "caption": "react + node.js",
+        "caption2": "features end-to-end"
+      },
+      {
+        "label": "tests",
+        "caption": "unit + integration",
+        "caption2": "vitest, playwright"
+      },
+      {
+        "label": "review",
+        "caption": "reviews, mentoring",
+        "caption2": "storybook standard"
+      },
+      {
+        "label": "merge",
+        "caption": "mr behind ci gates",
+        "caption2": "lint, types, tests"
+      },
+      {
+        "label": "delivery",
+        "caption": "docker containers",
+        "caption2": "production deploys"
+      },
+      {
+        "label": "operation",
+        "caption": "realtime metrics",
+        "caption2": "stability after release"
+      }
+    ]
+  },
+  "contact": {
+    "terms_label": "// the terms are",
+    "terms_text": "Senior product, full-stack or platform roles, contract work, and one-off architecture reviews."
+  }
+}

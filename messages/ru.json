@@ -1,0 +1,335 @@
+{
+  "metadata": {
+    "title": "Григорий Друженьков — Fullstack-разработчик",
+    "description": "Григорий Друженьков — Fullstack-, Frontend- и AI-native разработчик с 5-летним опытом. React, Next.js, TypeScript, Node.js. MarTech- и CRM-продукты в Callibri и Simple IT. Разработка под ключ: от идеи до работающего сервиса. Открыт к предложениям.",
+    "keywords": [
+      "Григорий Друженьков",
+      "Grigory Druzhenkov",
+      "Друженьков",
+      "fullstack разработчик",
+      "фулстек разработчик",
+      "frontend разработчик",
+      "фронтенд разработчик",
+      "ai-native разработчик",
+      "react разработчик",
+      "next.js разработчик",
+      "typescript разработчик",
+      "node.js разработчик",
+      "разработчик ереван",
+      "разработчик удалённо",
+      "martech",
+      "crm разработка",
+      "заказать разработку сайта",
+      "senior frontend",
+      "senior fullstack"
+    ]
+  },
+  "nav": {
+    "cases": "Кейсы",
+    "stack": "Стек",
+    "about": "Обо мне",
+    "contacts": "Контакты",
+    "menu": "Меню"
+  },
+  "header": {
+    "cv": "CV",
+    "language": "Язык",
+    "locale_ru": "RU",
+    "locale_en": "EN",
+    "name": "Григорий Друженьков"
+  },
+  "sections": {
+    "about": "Обо мне",
+    "work": "Кейсы",
+    "stack": "Стек",
+    "contact": "Контакты",
+    "work_sub": "Опыт работы в компаниях",
+    "stack_sub": "Технологический стек",
+    "contact_sub": "Расскажите о своей задаче"
+  },
+  "hero": {
+    "role": "Fullstack-разработчик",
+    "contact": "Связаться",
+    "name": "Григорий Друженьков",
+    "status": "Открыт к предложениям",
+    "location": "Ереван · UTC+4 · преимущественно европейская таймзона",
+    "about_status": "Открыт к senior-позициям · выход после подписания оффера",
+    "about_heading": "Команда из одного инженера",
+    "about_text": "Fullstack- и platform-инженер. Пять лет превращаю чистый лист в работающие сервисы — с интерфейсами, которыми удобно пользоваться, и цифрами, которые это подтверждают. MarTech- и CRM-продукты в командах Callibri и Simple IT.",
+    "education": "УрФУ · прикладная информатика · бакалавр, 2024",
+    "seo_heading_suffix": " — Григорий Друженьков, Fullstack-, Frontend- и AI-native разработчик"
+  },
+  "footer": {
+    "copyright": "© 2026 Григорий Друженьков",
+    "source": "исходный код"
+  },
+  "cases": {
+    "callibri": {
+      "navTitle": "Callibri",
+      "title": "Callibri",
+      "description": "Платформа лидменеджмента: собирает звонки, заявки и письма клиентов в одно окно и показывает, какая реклама приносит продажи. Два года был ключевым разработчиком.",
+      "bullet1": "Лид редизайна ключевого продукта «Email-трекинг»: клиентская часть на React/TypeScript, обращения в поддержку сократились на 90%.",
+      "bullet2": "Полный рефакторинг и редизайн «Мультитрекинга» — UX вырос, нагрузка на команду поддержки снизилась на 30%.",
+      "bullet3": "Интерактивный аналитический дашборд с нуля с экспортом отчётов — клиенты формируют аналитику сами, без менеджеров.",
+      "scene_dashboard": "Журнал обращений",
+      "scene_sample": "demo",
+      "tag1": "lead management",
+      "tag2": "martech",
+      "tag3": "calltracking",
+      "stack1": "React",
+      "stack2": "TypeScript",
+      "stack3": "Redux Toolkit",
+      "scene_col_source": "Источник",
+      "scene_col_campaign": "Кампания",
+      "scene_col_query": "Запрос",
+      "scene_col_type": "Тип",
+      "scene_col_class": "Класс",
+      "bullet4": "10+ инструментов в админ-панели лендингов — контент-команда запускает маркетинговые кампании быстрее.",
+      "bullet5": "Менторил новых разработчиков, проводил код-ревью и внедрил Storybook для стандартизации UI-компонентов.",
+      "stack4": "Ruby",
+      "stack5": "PostgreSQL",
+      "site_label": "Посетить сайт"
+    },
+    "simple-it": {
+      "navTitle": "Simple IT",
+      "title": "Simple IT",
+      "tag1": "iot",
+      "tag2": "telemetry",
+      "tag3": "teamlead",
+      "description": "Продуктовая разработка на аутсорсе: телеметрия оборудования, логистика, конверсионные сервисы. Вёл проект SLOT как тимлид.",
+      "bullet1": "Тимлид проекта SLOT: спроектировал и реализовал бэкенд на NestJS — стабильная работа с 50+ одновременными TCP-соединениями телеметрического оборудования.",
+      "bullet2": "Оптимизировал ключевые воронки в сервисе ChangeMe — рост конверсии на 15% за 3 месяца.",
+      "bullet3": "Административная панель управления логистикой для «Группы ВИС» — автоматизировал ручные процессы и сократил время обработки заявок.",
+      "stack1": "React",
+      "stack2": "TypeScript",
+      "stack3": "NestJS",
+      "stack4": "PostgreSQL",
+      "stack5": "Docker",
+      "scene_title": "SLOT · telemetry",
+      "scene_col_device": "устройство",
+      "scene_col_channel": "канал",
+      "scene_col_packets": "пакеты",
+      "scene_col_status": "статус",
+      "scene_online": "online",
+      "scene_sample": "demo",
+      "site_label": "Посетить сайт"
+    },
+    "cablewalker": {
+      "navTitle": "CableWalker",
+      "title": "CableWalker",
+      "tag1": "drones",
+      "tag2": "realtime",
+      "tag3": "mvp",
+      "description": "Дроны для диагностики ЛЭП. Разработал с нуля MVP пульта управления и вывел проект в промышленную эксплуатацию.",
+      "bullet1": "С нуля разработал MVP desktop- и мобильного ПО управления дроном (Electron.js, Kotlin) — демонстрации инвесторам, передача в промэксплуатацию.",
+      "bullet2": "Обмен данными дрон↔оператор в реальном времени на WebSocket: телеметрия, координаты, состояние бортовых систем.",
+      "bullet3": "Переписал корпоративный сайт с legacy на React — SEO 99% по Lighthouse, загрузка страниц быстрее на 40%.",
+      "stack1": "React",
+      "stack2": "Electron",
+      "stack3": "Kotlin",
+      "stack4": "WebSocket",
+      "stack5": "FastAPI",
+      "scene_armed": "armed",
+      "scene_mode": "auto · следование ЛЭП",
+      "scene_sample": "demo",
+      "site_label": "Посетить сайт"
+    },
+    "medicos": {
+      "navTitle": "МЕДИКОС",
+      "title": "МЕДИКОС",
+      "tag1": "healthtech",
+      "tag2": "crm",
+      "tag3": "zero-to-one",
+      "description": "Клиника, которой нужна была своя CRM. Спроектировал и внедрил систему с нуля — регистратура перестала тонуть в бумаге.",
+      "bullet1": "Кастомная CRM с нуля: автоматизировал учёт пациентов — оформление нового пациента стало занимать 25 минут вместо 60.",
+      "bullet2": "Весь фронтенд на React в тесной работе с персоналом клиники — собирал требования прямо у регистратуры и врачей.",
+      "bullet3": "Интеграции с внешними сервисами (лаборатории) через REST API — конец ручному переносу данных.",
+      "bullet4": "Бэкенд на Node.js и Spring Boot, развёрнутый в production, — стабильная работа системы.",
+      "stack1": "React",
+      "stack2": "Node.js",
+      "stack3": "Spring Boot",
+      "stack4": "MongoDB",
+      "stack5": "MUI",
+      "scene_title": "Новый пациент",
+      "scene_submit": "Сохранить",
+      "scene_saved": "Пациент зарегистрирован",
+      "scene_sample": "demo"
+    }
+  },
+  "stack": {
+    "card_hint": "выберите технологию в дереве слева",
+    "groups": [
+      {
+        "label": "Фронтенд",
+        "items": [
+          {
+            "value": "react",
+            "label": "React",
+            "level": "core · 5+ лет",
+            "desc": "Основной инструмент интерфейсов: продукты Callibri, консоль телеметрии SLOT, CRM МЕДИКОС. Сложные формы, realtime-данные, производительность тяжёлых экранов."
+          },
+          {
+            "value": "typescript",
+            "label": "TypeScript",
+            "level": "core · 5+ лет",
+            "desc": "Весь production-код строго типизирован: контракты API, discriminated unions для состояний, типобезопасные формы и сторы."
+          },
+          {
+            "value": "nextjs",
+            "label": "Next.js",
+            "level": "production",
+            "desc": "SSR/SSG-сайты и этот портфолио-сайт: app router, интернационализация, оптимизация загрузки. На корпоративном сайте CableWalker поднял SEO до 99%."
+          },
+          {
+            "value": "redux",
+            "label": "Redux Toolkit",
+            "level": "production",
+            "desc": "Управление состоянием в продуктах Callibri: редизайн Мультитрекинга и Email-трекинга, кеширование, нормализованные сторы."
+          },
+          {
+            "value": "tailwind",
+            "label": "Tailwind CSS",
+            "level": "production",
+            "desc": "Быстрая и консистентная вёрстка: дизайн-системы, адаптив, анимации. Весь этот сайт построен на Tailwind v4."
+          },
+          {
+            "value": "electron",
+            "label": "Electron",
+            "level": "production",
+            "desc": "Десктопный пульт управления дроном CableWalker: MVP с realtime-видео и телеметрией, доведён до промышленной эксплуатации."
+          }
+        ]
+      },
+      {
+        "label": "Бэкенд",
+        "items": [
+          {
+            "value": "nodejs",
+            "label": "Node.js",
+            "level": "production",
+            "desc": "REST API и сервисы для CRM МЕДИКОС: интеграции с лабораториями, обработка данных пациентов."
+          },
+          {
+            "value": "nestjs",
+            "label": "NestJS",
+            "level": "production",
+            "desc": "Бэкенд платформы SLOT как тимлид: 50+ одновременных TCP-соединений с устройствами, телеметрия в реальном времени."
+          },
+          {
+            "value": "rails",
+            "label": "Ruby on Rails",
+            "level": "production",
+            "desc": "Поддержка и развитие бэкенда Callibri: API для аналитических дашбордов, экспорт отчётов."
+          },
+          {
+            "value": "spring",
+            "label": "Spring Boot",
+            "level": "production",
+            "desc": "Часть backend-стека CRM МЕДИКОС в production: интеграционные сервисы клиники."
+          },
+          {
+            "value": "postgresql",
+            "label": "PostgreSQL",
+            "level": "production",
+            "desc": "Основная БД во всех проектах: проектирование схем, оптимизация запросов аналитики, миграции."
+          }
+        ]
+      },
+      {
+        "label": "Инфраструктура и инструменты",
+        "items": [
+          {
+            "value": "docker",
+            "label": "Docker",
+            "level": "production",
+            "desc": "Контейнеризация сервисов SLOT и CRM: воспроизводимые окружения, деплой на серверах заказчика."
+          },
+          {
+            "value": "git",
+            "label": "Git",
+            "level": "core",
+            "desc": "Ветвление, код-ревью, наставничество: выстроил процессы ревью в команде Simple IT."
+          },
+          {
+            "value": "storybook",
+            "label": "Storybook",
+            "level": "внедрил в Callibri",
+            "desc": "Внедрил Storybook для стандартизации UI-компонентов в Callibri — единый каталог для дизайна и разработки."
+          },
+          {
+            "value": "ai",
+            "label": "AI-инструменты",
+            "level": "daily driver",
+            "desc": "Агентные AI-инструменты в ежедневной разработке: Claude, GPT и Copilot для генерации кода, ревью, написания тестов и разбора легаси. Ускоряют рутину — архитектура и решения остаются за мной."
+          }
+        ]
+      }
+    ]
+  },
+  "roadmap": {
+    "items": [
+      {
+        "meta": "сен 2024 — ноя 2026",
+        "label": "Callibri"
+      },
+      {
+        "meta": "янв 2024 — авг 2024",
+        "label": "Simple IT"
+      },
+      {
+        "meta": "фев 2023 — авг 2024",
+        "label": "CableWalker"
+      },
+      {
+        "meta": "авг 2021 — дек 2022",
+        "label": "МЕДИКОС"
+      }
+    ],
+    "pipeline": [
+      {
+        "label": "analysis",
+        "caption": "требования и кейсы",
+        "caption2": "до первой строки кода"
+      },
+      {
+        "label": "contracts",
+        "caption": "typescript-типы",
+        "caption2": "на каждом стыке"
+      },
+      {
+        "label": "code",
+        "caption": "react + node.js",
+        "caption2": "фичи end-to-end"
+      },
+      {
+        "label": "tests",
+        "caption": "unit и интеграция",
+        "caption2": "vitest, playwright"
+      },
+      {
+        "label": "review",
+        "caption": "ревью и менторство",
+        "caption2": "storybook-стандарт"
+      },
+      {
+        "label": "merge",
+        "caption": "mr через ci-гейты",
+        "caption2": "линт, типы, тесты"
+      },
+      {
+        "label": "delivery",
+        "caption": "docker-контейнеры",
+        "caption2": "деплой в прод"
+      },
+      {
+        "label": "operation",
+        "caption": "realtime-метрики",
+        "caption2": "стабильность релиза"
+      }
+    ]
+  },
+  "contact": {
+    "terms_label": "// условия просты",
+    "terms_text": "Рассматриваю senior product-, fullstack- и platform-роли, контрактную работу и разовые архитектурные ревью."
+  }
+}

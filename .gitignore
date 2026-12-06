@@ -1,0 +1,22 @@
+# зависимости
+node_modules/
+
+# сборка
+out/
+.next/
+
+# логи и кэш
+*.log
+.cache/
+.turbo/
+
+# системное
+.DS_Store
+
+# playwright
+playwright-report/
+test-results/
+
+# IDE
+.idea/
+.vscode/

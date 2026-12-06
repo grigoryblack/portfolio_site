@@ -1,0 +1,368 @@
+.dw-scene {
+  --loop: 12s;
+  --hud: #4ade80;
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  user-select: none;
+}
+.dw-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #131316;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.dw-dots {
+  display: flex;
+  gap: 5px;
+}
+.dw-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: block;
+}
+.dw-url {
+  flex: 1;
+  max-width: 240px;
+  margin: 0 auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  padding: 3px 10px;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+}
+.dw-sample {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* HUD пульта */
+.dw-body {
+  position: relative;
+  height: 352px;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(56, 120, 210, 0.35), transparent 65%),
+    radial-gradient(ellipse at 50% 130%, rgba(20, 40, 70, 0.7), transparent 60%),
+    linear-gradient(180deg, #0b1220 0%, #0a0e18 55%, #070a10 100%);
+  font-family: ui-monospace, monospace;
+  overflow: hidden;
+}
+/* сетка перспективы */
+.dw-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 170, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+}
+/* горизонт — плавно кренится */
+.dw-horizon {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 46%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.6), transparent);
+  animation: dw-tilt var(--loop) ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes dw-tilt {
+  0%,
+  100% {
+    transform: rotate(-2.4deg) translateY(0);
+  }
+  30% {
+    transform: rotate(1.8deg) translateY(6px);
+  }
+  60% {
+    transform: rotate(3.2deg) translateY(-4px);
+  }
+  82% {
+    transform: rotate(-1.2deg) translateY(2px);
+  }
+}
+/* прицел */
+.dw-cross {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  border-radius: 50%;
+}
+.dw-cross::before,
+.dw-cross::after {
+  content: '';
+  position: absolute;
+  background: rgba(103, 232, 249, 0.55);
+}
+.dw-cross::before {
+  left: 50%;
+  top: -8px;
+  bottom: -8px;
+  width: 1px;
+}
+.dw-cross::after {
+  top: 50%;
+  left: -8px;
+  right: -8px;
+  height: 1px;
+}
+/* линия ЛЭП и дрон, летящий вдоль неё */
+.dw-cable {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 10px, transparent 10px 18px);
+  transform: rotate(-3deg);
+}
+.dw-drone {
+  position: absolute;
+  top: 62%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  animation: dw-fly var(--loop) linear infinite;
+}
+.dw-drone svg {
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(74, 222, 128, 0.7));
+  animation: dw-bob 0.9s ease-in-out infinite alternate;
+}
+@keyframes dw-fly {
+  0% {
+    left: -4%;
+    transform: rotate(-3deg);
+  }
+  100% {
+    left: 102%;
+    transform: rotate(-3deg);
+  }
+}
+@keyframes dw-bob {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+/* телеметрия — углы HUD */
+.dw-tl,
+.dw-tr,
+.dw-bl,
+.dw-br {
+  position: absolute;
+  font-size: 10px;
+  color: rgba(147, 197, 253, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dw-tl {
+  top: 12px;
+  left: 14px;
+}
+.dw-tr {
+  top: 12px;
+  right: 14px;
+  text-align: right;
+}
+.dw-bl {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-130%);
+}
+.dw-br {
+  bottom: 12px;
+  left: 50%;
+  text-align: left;
+  transform: translateX(30%);
+}
+.dw-tl span,
+.dw-tr span,
+.dw-bl span,
+.dw-br span {
+  white-space: nowrap;
+}
+.dw-tl small,
+.dw-tr small,
+.dw-bl small,
+.dw-br small {
+  display: block;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.dw-armed {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #f87171;
+  animation: dw-blink 1.4s infinite;
+}
+@keyframes dw-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+/* значения телеметрии чуть «дышат» */
+.dw-val {
+  animation: dw-val var(--loop) steps(6) infinite;
+}
+@keyframes dw-val {
+  50% {
+    opacity: 0.55;
+  }
+}
+/* батарея */
+.dw-batt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dw-batt b {
+  font-weight: 400;
+}
+@media (max-width: 640px) {
+  .dw-body {
+    height: 320px;
+  }
+  .dw-tr,
+  .dw-bl {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-scene *,
+  .dw-scene *::before,
+  .dw-scene *::after {
+    animation: none !important;
+  }
+  .dw-drone {
+    left: 40%;
+  }
+}
+
+/* ── джойстики управления ── */
+.dw-joy {
+  position: absolute;
+  bottom: 16px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.35)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 0 0 0 8px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.dw-joy.l {
+  left: 18px;
+}
+.dw-joy.r {
+  right: 18px;
+}
+/* насечки-направляющие */
+.dw-joy::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.dw-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 55%),
+    linear-gradient(160deg, #3a3f4a, #1c1f26);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+/* левый стик — газ/курс: вверх-вниз с небольшим дрейфом */
+.dw-joy.l .dw-stick {
+  animation: dw-stick-l var(--loop) ease-in-out infinite;
+}
+@keyframes dw-stick-l {
+  0%,
+  100% {
+    transform: translate(0, 4px);
+  }
+  22% {
+    transform: translate(-2px, -9px);
+  }
+  45% {
+    transform: translate(1px, -4px);
+  }
+  68% {
+    transform: translate(2px, -11px);
+  }
+  85% {
+    transform: translate(-1px, 1px);
+  }
+}
+/* правый стик — крен/тангаж: по эллипсе */
+.dw-joy.r .dw-stick {
+  animation: dw-stick-r var(--loop) ease-in-out infinite;
+}
+@keyframes dw-stick-r {
+  0%,
+  100% {
+    transform: translate(-7px, 2px);
+  }
+  25% {
+    transform: translate(2px, -8px);
+  }
+  50% {
+    transform: translate(8px, 1px);
+  }
+  75% {
+    transform: translate(-1px, 7px);
+  }
+}
+/* подписи под стиками */
+.dw-joy em {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 5px;
+  font-size: 7.5px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}

@@ -1,0 +1,236 @@
+.si-scene {
+  --loop: 15s;
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  user-select: none;
+}
+
+.si-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #131316;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.si-dots {
+  display: flex;
+  gap: 5px;
+}
+.si-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: block;
+}
+.si-url {
+  flex: 1;
+  max-width: 220px;
+  margin: 0 auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  padding: 3px 10px;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+}
+.si-sample {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* телеметрия — тёмная консоль мониторинга */
+.si-body {
+  height: 352px;
+  background: #0b0d10;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: ui-monospace, monospace;
+}
+.si-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.si-live {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: #34d399;
+}
+.si-live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: si-blink 1.6s infinite;
+}
+@keyframes si-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.si-stats {
+  display: flex;
+  gap: 8px;
+}
+.si-stat {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.si-stat small {
+  display: block;
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.si-stat b {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e5e5e5;
+  font-variant-numeric: tabular-nums;
+}
+.si-stat b em {
+  font-style: normal;
+  color: #34d399;
+}
+
+.si-table {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.si-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 70px 66px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.si-row.head {
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.3);
+}
+.si-row:not(.head) {
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: si-row-in var(--loop) infinite;
+}
+.si-row:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.si-row:nth-child(3) {
+  animation-delay: 2.4s;
+}
+.si-row:nth-child(4) {
+  animation-delay: 4.3s;
+}
+.si-row:nth-child(5) {
+  animation-delay: 6.2s;
+}
+.si-row:nth-child(6) {
+  animation-delay: 8.1s;
+}
+.si-row:nth-child(7) {
+  animation-delay: 10s;
+}
+.si-row:nth-child(8) {
+  animation-delay: 11.9s;
+}
+@keyframes si-row-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  2.5%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.si-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.si-cell.dim {
+  color: rgba(255, 255, 255, 0.35);
+}
+.si-cell.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.si-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+}
+.si-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.si-status.ok {
+  color: #34d399;
+}
+.si-status.ok i {
+  background: #34d399;
+  animation: si-blink 1.6s infinite;
+}
+.si-status.bad {
+  color: #f87171;
+}
+.si-status.bad i {
+  background: #f87171;
+}
+
+@media (max-width: 640px) {
+  .si-body {
+    height: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-scene *,
+  .si-scene *::before,
+  .si-scene *::after {
+    animation: none !important;
+  }
+  .si-row:not(.head) {
+    opacity: 1;
+    transform: none;
+  }
+}
