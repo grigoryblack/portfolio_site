@@ -23,7 +23,7 @@ export interface BranchedMenuItem {
 /** плоская строка тела группы: заголовок подраздела или лист глубины 1-2 */
 export type BranchedMenuRow =
   | { kind: 'section'; key: string; label: string }
-  | { kind: 'leaf'; key: string; child: BranchedMenuChild; depth: 1 | 2 };
+  | { kind: 'leaf'; key: string; child: BranchedMenuChild; depth: 1 | 2; sectionKey?: string };
 
 export interface BranchedMenuProps {
   items?: BranchedMenuItem[];

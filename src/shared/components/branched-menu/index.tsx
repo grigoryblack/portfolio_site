@@ -29,12 +29,13 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
   const { items, defaultOpen, color, accentColor, lineColor, width } = props;
   const { activeValue, onSelect } = rawProps;
 
-  const { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY } = useBranchedMenu({
-    items,
-    defaultOpen,
-    activeValue,
-    onSelect,
-  });
+  const { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY, closedSections, toggleSection } =
+    useBranchedMenu({
+      items,
+      defaultOpen,
+      activeValue,
+      onSelect,
+    });
 
   const r = Math.min(RADIUS, ROW_HEIGHT / 2 - 2);
   const endX = (depth: 1 | 2) => INDENT - 8 + (depth === 2 ? DEPTH2_OFFSET : 0);
@@ -76,7 +77,11 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
         const isOpen = kids ? open.has(i) : false;
         const leafValue = item.value ?? item.label;
         const leafActive = !kids && leafValue === active;
-        const rows = kids ? flattenEntries(kids) : [];
+        const rows = kids
+          ? flattenEntries(kids).filter(
+              (row) => row.kind !== 'leaf' || !row.sectionKey || !closedSections.has(`${i}/${row.sectionKey}`),
+            )
+          : [];
         const bodyH = kids ? bodyHeight(rows.length) : 0;
 
         return (
@@ -102,7 +107,10 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
             {kids ? (
               <div className='grid [grid-template-rows:0fr] [transition:grid-template-rows_var(--bm-fold)_cubic-bezier(0.23,1,0.32,1)] group-data-[open]/section:[grid-template-rows:1fr] motion-reduce:transition-none'>
                 <div className='min-h-0 overflow-hidden'>
-                  <div className='relative box-border py-1.5' style={{ height: bodyH }}>
+                  <div
+                    className='relative box-border py-1.5 [transition:height_var(--bm-fold)_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
+                    style={{ height: bodyH }}
+                  >
                     <svg
                       className='pointer-events-none absolute top-0 left-0 overflow-visible opacity-0 [transition:opacity_200ms_ease] group-data-[open]/section:opacity-100 group-data-[open]/section:[transition:opacity_250ms_ease_100ms]'
                       width={INDENT}
@@ -139,12 +147,16 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
 
                     {rows.map((row) =>
                       row.kind === 'section' ? (
-                        <span
+                        <button
                           key={row.key}
-                          className='box-border flex w-full items-center font-medium tracking-wide uppercase select-none [height:var(--bm-row)] [padding-left:var(--bm-indent)] [color:var(--bm-muted)] [font-size:calc(var(--bm-font)-2px)]'
+                          type='button'
+                          className='m-0 box-border flex w-full cursor-pointer items-center border-0 bg-transparent p-0 text-left outline-none select-none [height:var(--bm-row)] [padding-left:var(--bm-indent)] [color:var(--bm-muted)] [font-family:inherit] [font-size:calc(var(--bm-font)-1px)] [-webkit-tap-highlight-color:transparent] [transition:color_200ms_ease] hover:[color:var(--bm-ink)]'
+                          aria-expanded={!closedSections.has(`${i}/${row.key}`)}
+                          tabIndex={isOpen ? 0 : -1}
+                          onClick={() => toggleSection(`${i}/${row.key}`)}
                         >
                           {row.label}
-                        </span>
+                        </button>
                       ) : (
                         <button
                           key={row.key}

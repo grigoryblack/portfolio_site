@@ -11,6 +11,7 @@ type Picked = Pick<BranchedMenuProps, 'items' | 'defaultOpen' | 'activeValue' | 
 
 export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSelect }: Picked) {
   const [open, setOpen] = useState<Set<number>>(() => toSet(defaultOpen));
+  const [closedSections, setClosedSections] = useState<Set<string>>(new Set());
   const navRef = useRef<HTMLElement>(null);
   const heads = useRef<(HTMLButtonElement | null)[]>([]);
   const markerRef = useRef<HTMLSpanElement>(null);
@@ -66,6 +67,17 @@ export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSe
     latest.current.onSelect?.(value, item);
   };
 
+  const toggleSection = (key: string) => {
+    setClosedSections((prev) => {
+      const next = new Set(prev);
+
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+
+      return next;
+    });
+  };
+
   const toggle = (i: number) => {
     setOpen((prev) => {
       const next = new Set(prev);
@@ -81,5 +93,5 @@ export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSe
   const bodyHeight = (count: number) => PAD * 2 + count * ROW_HEIGHT;
   const rowY = (k: number) => PAD + k * ROW_HEIGHT + ROW_HEIGHT / 2;
 
-  return { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY };
+  return { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY, closedSections, toggleSection };
 }

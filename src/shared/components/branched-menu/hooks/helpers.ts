@@ -2,12 +2,16 @@ import type { BranchedMenuEntry, BranchedMenuRow } from '../types';
 
 /** разворачивает записи группы в плоские строки: заголовки подразделов и листья с глубиной */
 export function flattenEntries(entries: BranchedMenuEntry[]): BranchedMenuRow[] {
-  return entries.flatMap((entry): BranchedMenuRow[] => {
+  return entries.flatMap((entry, ei): BranchedMenuRow[] => {
     if ('value' in entry) return [{ kind: 'leaf', key: entry.value, child: entry, depth: 1 }];
 
+    const sectionKey = `s${ei}`;
+
     return [
-      { kind: 'section', key: `section:${entry.label}`, label: entry.label },
-      ...entry.children.map((child): BranchedMenuRow => ({ kind: 'leaf', key: child.value, child, depth: 2 })),
+      { kind: 'section', key: sectionKey, label: entry.label },
+      ...entry.children.map(
+        (child): BranchedMenuRow => ({ kind: 'leaf', key: child.value, child, depth: 2, sectionKey }),
+      ),
     ];
   });
 }
