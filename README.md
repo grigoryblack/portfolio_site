@@ -5,6 +5,12 @@
 Статичный, двуязычный (RU/EN), с самописным WebGL-движком liquid glass
 и процедурной графикой на шейдерах. Lighthouse: **Accessibility 100 / Performance 90**.
 
+![hero: расплавленный металл карточки поверх шёлкового фона](docs/screenshots/hero.jpg)
+
+![стек: дерево технологий с прорисовкой ветвей](docs/screenshots/stack.jpg)
+
+![контакты: плазменный шар из частиц](docs/screenshots/contact.jpg)
+
 ## Что внутри
 
 - **Next.js 16** (App Router) в режиме полной статики — `output: 'export'`,
