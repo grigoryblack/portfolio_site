@@ -11,7 +11,18 @@ type Picked = Pick<BranchedMenuProps, 'items' | 'defaultOpen' | 'activeValue' | 
 
 export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSelect }: Picked) {
   const [open, setOpen] = useState<Set<number>>(() => toSet(defaultOpen));
-  const [closedSections, setClosedSections] = useState<Set<string>>(new Set());
+  // подразделы свёрнуты по умолчанию — раскрываются по клику
+  const [closedSections, setClosedSections] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+
+    items.forEach((item, i) => {
+      item.children?.forEach((entry, ei) => {
+        if (!('value' in entry)) initial.add(`${i}/s${ei}`);
+      });
+    });
+
+    return initial;
+  });
   const navRef = useRef<HTMLElement>(null);
   const heads = useRef<(HTMLButtonElement | null)[]>([]);
   const markerRef = useRef<HTMLSpanElement>(null);
