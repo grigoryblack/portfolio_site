@@ -378,10 +378,33 @@
             "desc": "Containerized SLOT and CRM services: reproducible environments, deployment on customer servers."
           },
           {
+            "value": "nginx",
+            "label": "Nginx",
+            "level": "production",
+            "desc": "Reverse proxy and static serving: SSL termination, cache headers, balancing — deploying Node.js services and static sites on customer servers."
+          },
+          {
             "value": "git",
             "label": "Git",
             "level": "core",
             "desc": "Branching, code review, mentoring: established the review process in the Simple IT team."
+          },
+          {
+            "section": "CI/CD & code hosting",
+            "items": [
+              {
+                "value": "gitlab",
+                "label": "GitLab",
+                "level": "production",
+                "desc": "Self-hosted GitLab in work teams: repositories, merge requests, build and deploy pipelines, reviews by AI agents over MCP."
+              },
+              {
+                "value": "github",
+                "label": "GitHub",
+                "level": "production",
+                "desc": "Open-source hosting and GitHub Actions: build, test and static deploy pipelines."
+              }
+            ]
           },
           {
             "value": "storybook",

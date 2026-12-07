@@ -378,10 +378,33 @@
             "desc": "Контейнеризация сервисов SLOT и CRM: воспроизводимые окружения, деплой на серверах заказчика."
           },
           {
+            "value": "nginx",
+            "label": "Nginx",
+            "level": "production",
+            "desc": "Reverse proxy и раздача статики: SSL-терминация, кэш-заголовки, балансировка — деплой Node.js сервисов и статических сайтов на серверах заказчиков."
+          },
+          {
             "value": "git",
             "label": "Git",
             "level": "core",
             "desc": "Ветвление, код-ревью, наставничество: выстроил процессы ревью в команде Simple IT."
+          },
+          {
+            "section": "CI/CD и хостинг кода",
+            "items": [
+              {
+                "value": "gitlab",
+                "label": "GitLab",
+                "level": "production",
+                "desc": "Self-hosted GitLab в рабочих командах: репозитории, merge request'ы, пайплайны сборки и деплоя, ревью через AI-агентов по MCP."
+              },
+              {
+                "value": "github",
+                "label": "GitHub",
+                "level": "production",
+                "desc": "Хостинг открытого кода и GitHub Actions: пайплайны сборки, тестов и деплоя статики."
+              }
+            ]
           },
           {
             "value": "storybook",
