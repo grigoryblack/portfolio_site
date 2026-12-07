@@ -37,7 +37,7 @@ export function CaseCablewalker({ tags, title, description, bullets, stack, scen
     <article className='grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-center'>
       {/* сцена — HUD пульта дрона */}
 
-      <div className='dw-scene' style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}>
+      <div className='dw-scene' aria-hidden='true' style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}>
         <div className='dw-bar'>
           <span className='dw-dots'>
             <i />

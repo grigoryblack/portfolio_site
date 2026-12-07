@@ -19,6 +19,6 @@ describe('LanguageSelector', () => {
   it('отображает текущую локаль', () => {
     renderWithIntl(<LanguageSelector />, 'ru');
 
-    expect(screen.getByRole('button', { name: 'Язык' })).toHaveTextContent('RU');
+    expect(screen.getByRole('button', { name: 'Язык: RU' })).toHaveTextContent('RU');
   });
 });

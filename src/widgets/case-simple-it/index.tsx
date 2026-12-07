@@ -62,7 +62,7 @@ export function CaseSimpleIt({ tags, title, description, bullets, stack, scene }
       {/* сцена телеметрии */}
 
       <div
-        className='order-first md:order-none si-scene'
+        className='order-first md:order-none si-scene' aria-hidden='true'
         style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}
       >
         <div className='si-bar'>

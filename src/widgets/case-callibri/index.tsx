@@ -68,7 +68,7 @@ export function CaseCallibri({ tags, title, description, bullets, stack, scene }
     <article className='grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-center'>
       {/* сцена */}
 
-      <div className='cb-scene' style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}>
+      <div className='cb-scene' aria-hidden='true' style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}>
         <div className='cb-bar'>
           <span className='cb-dots'>
             <i />

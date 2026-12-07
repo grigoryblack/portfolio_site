@@ -26,10 +26,6 @@ export const TechCard = ({ tech }: { tech: StackTech }) => {
         bevel={3}
         tiltStrength={2}
         radius={16}
-        badge=''
-        status=''
-        idLabel=''
-        idValue=''
         enableTilt
       >
         <div className='flex flex-col gap-3'>

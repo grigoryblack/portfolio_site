@@ -18,7 +18,13 @@ export function useHeatwave(settingsRef: MutableRefObject<HeatwaveSettings>) {
 
     if (!container || !canvas) return undefined;
 
-    const gl = canvas.getContext('webgl2', {
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+
+    const start = () => {
+      if (cancelled) return undefined;
+
+      const gl = canvas.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
@@ -358,6 +364,20 @@ export function useHeatwave(settingsRef: MutableRefObject<HeatwaveSettings>) {
         gl.deleteVertexArray(vao);
         gl.deleteProgram(scene.program);
       }
+    };
+    };
+
+    // тяжёлый webgl-init уводим с критического пути первой отрисовки (TBT)
+    const idleId = window.requestIdleCallback?.(() => { cleanup = start(); }, { timeout: 1500 });
+    const timer = idleId ? 0 : window.setTimeout(() => { cleanup = start(); }, 400);
+
+    return () => {
+      cancelled = true;
+
+      if (idleId) window.cancelIdleCallback?.(idleId);
+      else clearTimeout(timer);
+
+      cleanup?.();
     };
   }, [generation, settingsRef]);
 

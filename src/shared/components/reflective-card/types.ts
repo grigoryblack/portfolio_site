@@ -1,16 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 
 export interface ReflectiveCardProps {
-  name?: string;
-  role?: string;
-  badge?: string;
-  status?: string;
-  statusColor?: string;
-  idLabel?: string;
-  idValue?: string;
   children?: ReactNode;
-  photoSrc?: string;
-  location?: string;
   theme?: 'dark' | 'light';
   videoSrc?: string;
   webcam?: boolean;

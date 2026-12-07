@@ -33,7 +33,7 @@
   max-width: 220px;
   margin: 0 auto;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 5px;
   padding: 3px 10px;
@@ -42,7 +42,7 @@
 }
 .si-sample {
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 4px;
   padding: 1px 6px;
@@ -102,7 +102,7 @@
 .si-stat small {
   display: block;
   font-size: 8.5px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
   margin-bottom: 2px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -138,12 +138,12 @@
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.6);
 }
 .si-row:not(.head) {
   opacity: 0;
   transform: translateY(-6px);
-  animation: si-row-in var(--loop) infinite;
+  animation: si-row-in var(--loop) infinite, si-row-vis var(--loop) infinite steps(1);
 }
 .si-row:nth-child(2) {
   animation-delay: 0.5s;
@@ -168,17 +168,11 @@
 }
 @keyframes si-row-in {
   0% {
-    opacity: 0;
     transform: translateY(-6px);
   }
   2.5%,
   90% {
-    opacity: 1;
     transform: translateY(0);
-  }
-  96%,
-  100% {
-    opacity: 0;
   }
 }
 .si-cell {
@@ -187,7 +181,7 @@
   text-overflow: ellipsis;
 }
 .si-cell.dim {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
 }
 .si-cell.num {
   text-align: right;
@@ -232,5 +226,19 @@
   .si-row:not(.head) {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes si-row-vis {
+  0% {
+    opacity: 0;
+  }
+  2.5%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
   }
 }

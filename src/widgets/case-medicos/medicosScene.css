@@ -1,6 +1,6 @@
 .md-scene {
   --loop: 18s;
-  --blue: #2563eb;
+  --blue: #1d4ed8;
   position: relative;
   width: 100%;
   border-radius: 14px;
@@ -33,7 +33,7 @@
   max-width: 200px;
   margin: 0 auto;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 5px;
   padding: 3px 10px;
@@ -42,7 +42,7 @@
 }
 .md-sample {
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 4px;
   padding: 1px 6px;
@@ -140,7 +140,7 @@
 .md-tab {
   font-size: 9px;
   font-weight: 550;
-  color: #64748b;
+  color: #475569;
   padding: 2.5px 8px;
   border-radius: 5px;
   white-space: nowrap;
@@ -154,7 +154,7 @@
   margin-left: auto;
   font-size: 9px;
   font-weight: 500;
-  color: #64748b;
+  color: #475569;
   background: #e2e8f0;
   border-radius: 5px;
   padding: 2.5px 8px;
@@ -186,7 +186,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #94a3b8;
+  color: #475569;
   margin-bottom: 2.5px;
   white-space: nowrap;
 }
@@ -212,7 +212,7 @@
   content: '▾';
   margin-left: auto;
   font-size: 8px;
-  color: #94a3b8;
+  color: #475569;
 }
 /* значение поля «печатается» — в начале цикла пусто */
 .md-val {
@@ -359,7 +359,7 @@
   gap: 5px;
   font-size: 10px;
   font-weight: 550;
-  color: #059669;
+  color: #047857;
   opacity: 0;
   animation: md-saved var(--loop) infinite;
 }

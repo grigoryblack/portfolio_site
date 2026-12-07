@@ -5,7 +5,7 @@ export const THEMES: Record<'dark' | 'light', Record<string, string>> = {
     '--rc-base': '#1d1c22',
     '--rc-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
     '--rc-ink': '#f4f4f5',
-    '--rc-muted': 'rgba(244, 244, 245, 0.6)',
+    '--rc-muted': 'rgba(244, 244, 245, 0.82)',
     '--rc-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
     '--rc-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--rc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
@@ -17,7 +17,7 @@ export const THEMES: Record<'dark' | 'light', Record<string, string>> = {
     '--rc-base': '#e7e7ea',
     '--rc-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
     '--rc-ink': '#18181b',
-    '--rc-muted': 'rgba(24, 24, 27, 0.6)',
+    '--rc-muted': 'rgba(24, 24, 27, 0.78)',
     '--rc-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
     '--rc-tile-edge': 'rgba(24, 24, 27, 0.08)',
     '--rc-tile-highlight': 'rgba(255, 255, 255, 1)',
@@ -318,13 +318,6 @@ void main() {
 }`;
 
 export const DEFAULT_REFLECTIVE_CARD_PROPS = {
-  name: 'Alexander Doe',
-  role: 'Senior Developer',
-  badge: 'Verified',
-  status: 'Active',
-  statusColor: '#22c55e',
-  idLabel: 'ID number',
-  idValue: '8901 2345 6789',
   theme: 'dark',
   webcam: false,
   tint: '#ffffff',

@@ -88,7 +88,8 @@
       "bullet5": "Mentored new developers, ran code reviews and introduced Storybook to standardise UI components.",
       "stack4": "Ruby",
       "stack5": "PostgreSQL",
-      "site_label": "Visit site"
+      "site_label": "Visit site",
+      "bullet6": "Brought LLM tooling into the engineering process: configured subagents and custom Claude Code skills, used OpenSpec for spec-driven work, MCP for connecting external tools and RAG systems for the internal knowledge base."
     },
     "simple-it": {
       "navTitle": "Simple IT",
@@ -287,44 +288,44 @@
     ],
     "pipeline": [
       {
-        "label": "analysis",
-        "caption": "requirements, cases",
-        "caption2": "before any code"
+        "label": "client",
+        "caption": "user request",
+        "caption2": "chat or api"
       },
       {
-        "label": "contracts",
-        "caption": "typescript types",
-        "caption2": "at every seam"
+        "label": "gateway",
+        "caption": "orchestrating server",
+        "caption2": "auth, session, context"
       },
       {
-        "label": "code",
-        "caption": "react + node.js",
-        "caption2": "features end-to-end"
+        "label": "llm",
+        "caption": "model reasoning",
+        "caption2": "planning the steps"
       },
       {
-        "label": "tests",
-        "caption": "unit + integration",
-        "caption2": "vitest, playwright"
+        "label": "mcp",
+        "caption": "tool registry",
+        "caption2": "what the agent can use"
       },
       {
-        "label": "review",
-        "caption": "reviews, mentoring",
-        "caption2": "storybook standard"
+        "label": "tool_call",
+        "caption": "tool selection",
+        "caption2": "arguments from the model"
       },
       {
-        "label": "merge",
-        "caption": "mr behind ci gates",
-        "caption2": "lint, types, tests"
+        "label": "rag",
+        "caption": "knowledge base search",
+        "caption2": "embeddings + retrieval"
       },
       {
-        "label": "delivery",
-        "caption": "docker containers",
-        "caption2": "production deploys"
+        "label": "compose",
+        "caption": "result into context",
+        "caption2": "model composes the answer"
       },
       {
-        "label": "operation",
-        "caption": "realtime metrics",
-        "caption2": "stability after release"
+        "label": "response",
+        "caption": "streaming to client",
+        "caption2": "token chain"
       }
     ]
   },

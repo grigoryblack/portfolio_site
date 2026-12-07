@@ -88,7 +88,8 @@
       "bullet5": "Менторил новых разработчиков, проводил код-ревью и внедрил Storybook для стандартизации UI-компонентов.",
       "stack4": "Ruby",
       "stack5": "PostgreSQL",
-      "site_label": "Посетить сайт"
+      "site_label": "Посетить сайт",
+      "bullet6": "Внедрял LLM-инструменты в инженерные процессы: настраивал субагентов и кастомные скиллы Claude Code, использовал OpenSpec для работы со спецификациями, MCP для подключения внешних инструментов и RAG-системы для доступа к внутренней базе знаний."
     },
     "simple-it": {
       "navTitle": "Simple IT",
@@ -287,44 +288,44 @@
     ],
     "pipeline": [
       {
-        "label": "analysis",
-        "caption": "требования и кейсы",
-        "caption2": "до первой строки кода"
+        "label": "client",
+        "caption": "запрос пользователя",
+        "caption2": "чат или api"
       },
       {
-        "label": "contracts",
-        "caption": "typescript-типы",
-        "caption2": "на каждом стыке"
+        "label": "gateway",
+        "caption": "сервер-оркестратор",
+        "caption2": "auth, сессия, контекст"
       },
       {
-        "label": "code",
-        "caption": "react + node.js",
-        "caption2": "фичи end-to-end"
+        "label": "llm",
+        "caption": "модель рассуждает",
+        "caption2": "планирует шаги"
       },
       {
-        "label": "tests",
-        "caption": "unit и интеграция",
-        "caption2": "vitest, playwright"
+        "label": "mcp",
+        "caption": "реестр инструментов",
+        "caption2": "что доступно агенту"
       },
       {
-        "label": "review",
-        "caption": "ревью и менторство",
-        "caption2": "storybook-стандарт"
+        "label": "tool_call",
+        "caption": "выбор инструмента",
+        "caption2": "аргументы от модели"
       },
       {
-        "label": "merge",
-        "caption": "mr через ci-гейты",
-        "caption2": "линт, типы, тесты"
+        "label": "rag",
+        "caption": "поиск по базе знаний",
+        "caption2": "embeddings + retrieval"
       },
       {
-        "label": "delivery",
-        "caption": "docker-контейнеры",
-        "caption2": "деплой в прод"
+        "label": "compose",
+        "caption": "результат в контекст",
+        "caption2": "модель собирает ответ"
       },
       {
-        "label": "operation",
-        "caption": "realtime-метрики",
-        "caption2": "стабильность релиза"
+        "label": "response",
+        "caption": "стриминг клиенту",
+        "caption2": "цепочка токенов"
       }
     ]
   },

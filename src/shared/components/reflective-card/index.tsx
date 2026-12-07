@@ -1,8 +1,6 @@
 'use client';
 
 import { memo, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { CheckmarkBadge01Icon, FingerPrintIcon } from '@hugeicons/core-free-icons';
 
 import {
   BODY_STYLE,
@@ -22,16 +20,7 @@ export type { ReflectiveCardProps } from './types';
 
 const ReflectiveCard = (props: ReflectiveCardProps) => {
   const {
-    name,
-    role,
-    badge,
-    status,
-    statusColor,
-    idLabel,
-    idValue,
     children,
-    photoSrc,
-    location,
     theme,
     videoSrc,
     webcam,
@@ -177,7 +166,6 @@ const ReflectiveCard = (props: ReflectiveCardProps) => {
     '--rc-radius': `${corner}px`,
     '--rc-pad': `${Math.round(clamp(corner * 0.8, 16, 22))}px`,
     '--rc-tile-radius': `${Math.round(clamp(corner * 0.5, 8, 14))}px`,
-    '--rc-status': statusColor,
     width: 'var(--rc-width)',
     height: 'var(--rc-height)',
     perspective: '900px',
@@ -194,79 +182,7 @@ const ReflectiveCard = (props: ReflectiveCardProps) => {
         <canvas ref={canvasRef} className='absolute inset-0 block h-full w-full' aria-hidden='true' />
 
         <div className='relative z-[1] box-border flex h-full flex-col p-[var(--rc-pad)]'>
-          {children ?? (
-            <>
-              {(badge || status) && (
-                <div className='flex items-center gap-3 text-[13px] leading-5'>
-                  {badge && (
-                    <span className='inline-flex items-center gap-1.5 font-medium [color:var(--rc-ink)]'>
-                      <HugeiconsIcon icon={CheckmarkBadge01Icon} size={16} strokeWidth={1.8} />
-
-                      {badge}
-                    </span>
-                  )}
-
-                  {status && (
-                    <span className='ml-auto inline-flex items-center gap-2 [color:var(--rc-muted)]'>
-                      <span className='h-1.5 w-1.5 rounded-full [background:var(--rc-status)]' />
-
-                      {status}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {photoSrc && (
-                <div className='mt-4 mb-4 flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[var(--rc-tile-radius)]'>
-                  <img src={photoSrc} alt={name ?? ''} className='h-full w-full object-cover' />
-                </div>
-              )}
-
-              <div className='mt-auto'>
-                {name && (
-                  <h3 className='m-0 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] [color:var(--rc-ink)] [text-wrap:balance]'>
-                    {name}
-                  </h3>
-                )}
-
-                {role && (
-                  <p className='mb-0 mt-1 text-[14px] leading-[1.4] [color:var(--rc-muted)]'>{role}</p>
-                )}
-
-                {location && (
-                  <p className='mb-0 mt-1 text-[12px] leading-[1.4] [color:var(--rc-muted)]'>{location}</p>
-                )}
-              </div>
-
-              {(idLabel || idValue) && (
-                <div className='mt-6 flex items-end justify-between gap-4'>
-                  <div className='flex min-w-0 flex-col gap-1'>
-                    {idLabel && (
-                      <span className='text-[12px] leading-4 [color:var(--rc-muted)]'>{idLabel}</span>
-                    )}
-
-                    {idValue && (
-                      <span className='overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[15px] leading-5 tracking-[0.02em] tabular-nums [color:var(--rc-ink)]'>
-                        {idValue}
-                      </span>
-                    )}
-                  </div>
-
-                  <span
-                    className='relative box-border flex h-11 w-11 flex-none items-center justify-center'
-                    style={TILE_STYLE}
-                  >
-                    <span
-                      className='pointer-events-none absolute inset-0 rounded-[inherit]'
-                      style={TILE_RIM_STYLE}
-                    />
-
-                    <HugeiconsIcon icon={FingerPrintIcon} size={22} strokeWidth={1.6} />
-                  </span>
-                </div>
-              )}
-            </>
-          )}
+          {children}
         </div>
 
         <span className='pointer-events-none absolute inset-0 z-[2] rounded-[inherit]' style={RIM_STYLE} />

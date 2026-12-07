@@ -16,9 +16,7 @@ export const ContactSection = () => {
       <div className='w-full max-w-xl'>
         <p className='font-mono text-sm text-[#dcf700]'>{t('terms_label')}</p>
 
-        <p className='mt-3 text-lg font-medium leading-snug text-foreground md:text-xl'>
-          {t('terms_text')}
-        </p>
+        <p className='mt-3 text-lg font-medium leading-snug text-foreground md:text-xl'>{t('terms_text')}</p>
 
         <ul className='mt-10 flex flex-col'>
           {CONTACT_LINKS.map(({ key, platform, value, href, external, download }, index) => (
@@ -31,9 +29,11 @@ export const ContactSection = () => {
               >
                 <span className='text-xs text-[#dcf700]'>{String(index + 1).padStart(2, '0')}</span>
 
-                <span className='w-28 shrink-0 text-sm text-muted-foreground'>{platform}</span>
+                <span className='w-16 shrink-0 text-xs text-muted-foreground md:w-28 md:text-sm'>
+                  {platform}
+                </span>
 
-                <span className='text-sm text-foreground transition-colors duration-200 group-hover:text-[#dcf700] md:text-base'>
+                <span className='min-w-0 break-all text-[13px] text-foreground transition-colors duration-200 group-hover:text-[#dcf700] md:text-base'>
                   {value}
                 </span>
 

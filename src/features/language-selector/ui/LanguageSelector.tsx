@@ -25,7 +25,7 @@ export const LanguageSelector = () => {
   return (
     <LiquidSelect
       size={30}
-      ariaLabel={t('language')}
+      ariaLabel={`${t('language')}: ${locale.toUpperCase()}`}
       value={locale}
       options={routing.locales.map((item) => ({
         value: item,

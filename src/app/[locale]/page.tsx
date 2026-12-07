@@ -4,7 +4,7 @@ import { SOCIAL_LINKS } from '@/shared/lib/socialLinks';
 import { LiquidButton } from '@/shared/ui/liquid-glass-button';
 import { ReflectiveCard } from '@/shared/components/reflective-card';
 import { CYRILLIC_CHARS } from '@/shared/components/decrypted-text';
-import FadeContent from '@/shared/components/fade-content';
+import { RevealGroup, RevealItem } from '@/shared/components/reveal';
 import { SectionHeading } from '@/shared/components/section-heading';
 import { CaseCallibri } from '@/widgets/case-callibri';
 import { CaseCablewalker } from '@/widgets/case-cablewalker';
@@ -79,10 +79,6 @@ export default function HomePage() {
               bevel={3}
               tiltStrength={2}
               radius={24}
-              badge=''
-              status=''
-              idLabel=''
-              idValue=''
               enableTilt
               intro
             >
@@ -91,7 +87,7 @@ export default function HomePage() {
 
                 <div className='flex flex-none flex-col md:w-[280px]'>
                   <span className='inline-flex items-center gap-2 text-[13px] leading-5 [color:var(--rc-muted)]'>
-                    <span className='h-1.5 w-1.5 rounded-full [background:var(--rc-status)]' />
+                    <span className='h-1.5 w-1.5 rounded-full [background:#22c55e]' />
 
                     {tHero('status')}
                   </span>
@@ -169,7 +165,7 @@ export default function HomePage() {
         {/* Кейсы */}
 
         <section id='work' className='py-16'>
-          <FadeContent effect='mist' duration={1.8} className='w-full'>
+          <div className='w-full'>
             <SectionHeading
               path='~/work'
               subtitle={t('work_sub')}
@@ -189,6 +185,7 @@ export default function HomePage() {
                   tCase('bullet3'),
                   tCase('bullet4'),
                   tCase('bullet5'),
+                  tCase('bullet6'),
                 ]}
                 stack={[tCase('stack1'), tCase('stack2'), tCase('stack3'), tCase('stack4'), tCase('stack5')]}
                 scene={{
@@ -274,35 +271,43 @@ export default function HomePage() {
                 }}
               />
             </div>
-          </FadeContent>
+          </div>
         </section>
 
         {/* Стек */}
 
         <section id='stack' className='pt-6 pb-16'>
-          <FadeContent effect='mist' duration={1.8} className='w-full'>
-            <SectionHeading
-              path='~/stack'
-              subtitle={t('stack_sub')}
-              characters={locale === 'ru' ? CYRILLIC_CHARS : undefined}
-            />
+          <RevealGroup className='w-full'>
+            <RevealItem>
+              <SectionHeading
+                path='~/stack'
+                subtitle={t('stack_sub')}
+                characters={locale === 'ru' ? CYRILLIC_CHARS : undefined}
+              />
+            </RevealItem>
 
-            <StackSection />
-          </FadeContent>
+            <RevealItem>
+              <StackSection />
+            </RevealItem>
+          </RevealGroup>
         </section>
 
         {/* Контакты */}
 
         <section id='contact' className='pt-2 pb-16'>
-          <FadeContent effect='mist' duration={1.8} className='w-full'>
-            <SectionHeading
-              path='~/contact'
-              subtitle={t('contact_sub')}
-              characters={locale === 'ru' ? CYRILLIC_CHARS : undefined}
-            />
+          <RevealGroup className='w-full'>
+            <RevealItem>
+              <SectionHeading
+                path='~/contact'
+                subtitle={t('contact_sub')}
+                characters={locale === 'ru' ? CYRILLIC_CHARS : undefined}
+              />
+            </RevealItem>
 
-            <ContactSection />
-          </FadeContent>
+            <RevealItem>
+              <ContactSection />
+            </RevealItem>
+          </RevealGroup>
         </section>
       </main>
 

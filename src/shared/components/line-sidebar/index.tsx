@@ -95,13 +95,13 @@ const LineSidebar = (rawProps: LineSidebarProps) => {
 
             <span className='relative inline-flex items-baseline leading-[1.2] [color:color-mix(in_srgb,var(--accent-color)_calc(var(--effect,0)*100%),var(--text-color))] [font-size:var(--font-size)] [transform:translateX(calc(var(--effect,0)*var(--max-shift)))]'>
               {showIndex && (
-                <span className='mr-[0.6rem] font-mono text-[0.85em] [opacity:calc(var(--effect,0)*0.6+0.4)]'>
+                <span className='mr-[0.6rem] font-mono text-[0.85em] [color:var(--foreground)] [opacity:calc(var(--effect,0)*0.5+0.5)]'>
                   {String(index + 1).padStart(2, '0')}
                 </span>
               )}
 
               {item.meta ? (
-                <span className='mr-4 font-mono text-[0.75em] whitespace-nowrap [opacity:calc(var(--effect,0)*0.5+0.5)]'>
+                <span className='mr-4 font-mono text-[0.75em] whitespace-nowrap [color:var(--foreground)] [opacity:calc(var(--effect,0)*0.5+0.5)]'>
                   {item.meta}
                 </span>
               ) : null}

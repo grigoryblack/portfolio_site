@@ -49,7 +49,7 @@ export function CaseMedicos({ tags, title, description, bullets, stack, scene }:
       {/* сцена — CRM клиники */}
 
       <div
-        className='order-first md:order-none md-scene'
+        className='order-first md:order-none md-scene' aria-hidden='true'
         style={{ ['--loop' as string]: `${LOOP_SECONDS}s` }}
       >
         <div className='md-bar'>
