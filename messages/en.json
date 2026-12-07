@@ -205,6 +205,35 @@
             ]
           },
           {
+            "section": "Testing",
+            "items": [
+              {
+                "value": "vitest",
+                "label": "Vitest",
+                "level": "production",
+                "desc": "Unit and component tests: instant watch mode, jest-compatible API. This very site is covered by 53 Vitest tests — dictionary parity, hooks, GL helpers."
+              },
+              {
+                "value": "jest",
+                "label": "Jest",
+                "level": "production",
+                "desc": "The classic runner of production projects: module mocks, snapshot tests, fake timers and business logic coverage."
+              },
+              {
+                "value": "playwright",
+                "label": "Playwright",
+                "level": "production",
+                "desc": "E2E and end-to-end scenarios: critical user paths, forms, authentication. On this site — visual verification of WebGL shaders and animations via screenshots."
+              },
+              {
+                "value": "testingLibrary",
+                "label": "Testing Library",
+                "level": "production",
+                "desc": "Component tests through roles and user events rather than implementation details — they survive refactoring."
+              }
+            ]
+          },
+          {
             "section": "State managers",
             "items": [
               {
