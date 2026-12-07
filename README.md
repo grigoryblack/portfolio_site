@@ -3,7 +3,7 @@
 Личный сайт-портфолио fullstack-разработчика — **druzhenkovgrigory.ru**
 
 Статичный, двуязычный (RU/EN), с самописным WebGL-движком liquid glass
-и процедурной графикой на шейдерах. Lighthouse: **Accessibility 100 / Performance 90**.
+и процедурной графикой на шейдерах.
 
 ![hero: расплавленный металл карточки поверх шёлкового фона](docs/screenshots/hero.jpg)
 
