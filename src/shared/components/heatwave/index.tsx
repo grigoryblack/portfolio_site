@@ -12,7 +12,6 @@ export type { HeatwaveProps } from './types';
 const Heatwave = (props: HeatwaveProps) => {
   const {
     colors,
-    backgroundColor,
     source,
     tilt,
     spacing,
@@ -31,8 +30,6 @@ const Heatwave = (props: HeatwaveProps) => {
     mouseInteraction,
     mouseStrength,
     clickWave,
-    paused,
-    dpr,
     className = '',
     ...rest
   } = props;

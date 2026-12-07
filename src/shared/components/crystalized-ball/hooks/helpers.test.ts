@@ -56,7 +56,7 @@ describe('seeded', () => {
 describe('buildPalette', () => {
   it('тёмная тема: rim совпадает с базовым цветом, тона в допустимых границах', () => {
     const base: [number, number, number] = [0.86, 0.97, 0];
-    const palette = buildPalette(base, false);
+    const palette = buildPalette(base);
 
     expect(palette.rim).toEqual(base);
     expect(palette.tones).toHaveLength(5);
@@ -74,7 +74,7 @@ describe('buildPalette', () => {
   });
 
   it('rimHot светлее базового, rimDeep темнее (по яркости каналов)', () => {
-    const palette = buildPalette([0.5, 0.5, 0.5], false);
+    const palette = buildPalette([0.5, 0.5, 0.5]);
     const lum = (c: number[]) => c[0] + c[1] + c[2];
 
     expect(lum(palette.rimHot)).toBeGreaterThan(lum(palette.rim));

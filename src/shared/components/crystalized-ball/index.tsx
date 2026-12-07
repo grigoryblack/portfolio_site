@@ -14,7 +14,6 @@ export type { CrystalizedBallProps } from './types';
 const CrystalizedBall = ({
   preset = 'plasma',
   color,
-  theme = 'dark',
   size = 0.7,
   strands,
   crackle,
@@ -29,14 +28,8 @@ const CrystalizedBall = ({
   sway,
   twinkle,
   haze,
-  speed = 1,
   dustSpeed,
   interactive = true,
-  hoverStrength = 0.7,
-  intro = true,
-  paused = false,
-  className = '',
-  style,
 }: CrystalizedBallProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
@@ -47,11 +40,10 @@ const CrystalizedBall = ({
     value === undefined || value === null ? base[key] : value;
   const tint = pick(color, 'color');
 
-  const colors = useMemo(() => {
-    const light = theme === 'light';
-
-    return { light, palette: buildPalette(parseColor(tint, [0.95, 0.36, 0.82]), light) };
-  }, [tint, theme]);
+  const colors = useMemo(
+    () => ({ light: false, palette: buildPalette(parseColor(tint, [0.95, 0.36, 0.82])) }),
+    [tint],
+  );
 
   useEffect(() => {
     settingsRef.current = {
@@ -71,24 +63,18 @@ const CrystalizedBall = ({
       twinkle: pick(twinkle, 'twinkle'),
       haze: pick(haze, 'haze'),
       dustSpeed: pick(dustSpeed, 'dustSpeed'),
-      speed,
+      speed: 1,
       interactive,
-      hoverStrength,
-      intro,
-      paused,
+      hoverStrength: 0.7,
+      intro: true,
+      paused: false,
     };
     wakeRef.current?.();
   });
 
   useCrystalizedBall(containerRef, settingsRef, wakeRef);
 
-  return (
-    <div
-      ref={containerRef}
-      className={`relative w-full h-full overflow-hidden ${className}`.trim()}
-      style={style}
-    />
-  );
+  return <div ref={containerRef} className='relative w-full h-full overflow-hidden' />;
 };
 
 export default CrystalizedBall;

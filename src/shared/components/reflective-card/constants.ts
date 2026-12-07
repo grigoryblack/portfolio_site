@@ -1,30 +1,12 @@
 import type { CSSProperties } from 'react';
 
-export const THEMES: Record<'dark' | 'light', Record<string, string>> = {
-  dark: {
-    '--rc-base': '#1d1c22',
-    '--rc-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--rc-ink': '#f4f4f5',
-    '--rc-muted': 'rgba(244, 244, 245, 0.82)',
-    '--rc-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
-    '--rc-tile-edge': 'rgba(255, 255, 255, 0.07)',
-    '--rc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
-    '--rc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
-    '--rc-rim': 'rgba(255, 255, 255, 0.07)',
-    '--rc-rim-highlight': 'rgba(255, 255, 255, 0.1)',
-  },
-  light: {
-    '--rc-base': '#e7e7ea',
-    '--rc-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--rc-ink': '#18181b',
-    '--rc-muted': 'rgba(24, 24, 27, 0.78)',
-    '--rc-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
-    '--rc-tile-edge': 'rgba(24, 24, 27, 0.08)',
-    '--rc-tile-highlight': 'rgba(255, 255, 255, 1)',
-    '--rc-tile-shadow': '0 4px 10px -5px rgba(24, 24, 27, 0.25)',
-    '--rc-rim': 'rgba(24, 24, 27, 0.08)',
-    '--rc-rim-highlight': 'rgba(255, 255, 255, 0.8)',
-  },
+export const THEME_DARK: Record<string, string> = {
+  '--rc-base': '#1d1c22',
+  '--rc-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
+  '--rc-ink': '#f4f4f5',
+  '--rc-muted': 'rgba(244, 244, 245, 0.82)',
+  '--rc-rim': 'rgba(255, 255, 255, 0.07)',
+  '--rc-rim-highlight': 'rgba(255, 255, 255, 0.1)',
 };
 
 export const BODY_STYLE: CSSProperties = {
@@ -38,25 +20,12 @@ export const BODY_STYLE: CSSProperties = {
   willChange: 'transform',
 };
 
-export const TILE_STYLE: CSSProperties = {
-  borderRadius: 'var(--rc-tile-radius)',
-  background: 'var(--rc-tile)',
-  boxShadow: 'var(--rc-tile-shadow)',
-  color: 'var(--rc-muted)',
-};
-
-export const TILE_RIM_STYLE: CSSProperties = {
-  boxShadow: 'inset 0 0 0 1px var(--rc-tile-edge), inset 0 1px 0 var(--rc-tile-highlight)',
-};
-
 export const RIM_STYLE: CSSProperties = {
   boxShadow: 'inset 0 0 0 1px var(--rc-rim), inset 0 1px 0 var(--rc-rim-highlight)',
 };
 
 export const VIEW_DISTANCE = 900;
-export const OVERSCAN = 1.2;
 export const INTRO_MS = 1400;
-export const FADE_SECONDS = 0.35;
 
 export const VERTEX = `#version 300 es
 in vec2 aPosition;
@@ -66,88 +35,27 @@ void main() {
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }`;
 
-export const CAPTURE = `#version 300 es
-precision highp float;
-in vec2 vUv;
-out vec4 fragColor;
-uniform sampler2D uVideo;
-uniform sampler2D uCam;
-uniform vec4 uVideoMap;
-uniform vec4 uCamMap;
-uniform vec2 uWeights;
-uniform vec2 uLod;
-float level(sampler2D source) {
-  vec3 mean = pow(textureLod(source, vec2(0.5), 14.0).rgb, vec3(2.2));
-  return pow(dot(mean, vec3(0.2126, 0.7152, 0.0722)), 1.0 / 2.2);
-}
-void main() {
-  vec3 color = vec3(0.0);
-  float mean = 0.0;
-  if (uWeights.x > 0.0) {
-    color += textureLod(uVideo, vUv * uVideoMap.xy + uVideoMap.zw, uLod.x).rgb * uWeights.x;
-    mean += level(uVideo) * uWeights.x;
-  }
-  if (uWeights.y > 0.0) {
-    color += textureLod(uCam, vUv * uCamMap.xy + uCamMap.zw, uLod.y).rgb * uWeights.y;
-    mean += level(uCam) * uWeights.y;
-  }
-  fragColor = vec4(color, mean);
-}`;
-
-export const BLUR = `#version 300 es
-precision highp float;
-in vec2 vUv;
-out vec4 fragColor;
-uniform sampler2D uTexture;
-uniform vec2 uStep;
-uniform float uSigma;
-void main() {
-  vec4 sum = texture(uTexture, vUv);
-  if (uSigma < 0.35) {
-    fragColor = sum;
-    return;
-  }
-  float falloff = -0.5 / (uSigma * uSigma);
-  int radius = int(min(ceil(uSigma * 2.8), 40.0));
-  float total = 1.0;
-  for (int i = 1; i <= 40; i++) {
-    if (i > radius) break;
-    float offset = float(i);
-    float weight = exp(offset * offset * falloff);
-    sum += (texture(uTexture, vUv + uStep * offset) + texture(uTexture, vUv - uStep * offset)) * weight;
-    total += 2.0 * weight;
-  }
-  fragColor = sum / total;
-}`;
-
 export const PLATE = `#version 300 es
 precision highp float;
 in vec2 vUv;
 out vec4 fragColor;
 
-uniform sampler2D uEnv;
-uniform vec2 uEnvSize;
 uniform vec2 uSize;
 uniform float uRadius;
 uniform float uScale;
 uniform mat3 uRotate;
-uniform float uCapture;
 uniform float uBlur;
 uniform float uRough;
 uniform float uMetal;
 uniform vec3 uTint;
-uniform float uGray;
 uniform float uWarp;
 uniform float uWarpScale;
 uniform float uShine;
 uniform float uBevel;
 uniform float uGlare;
 uniform vec2 uPointer;
-uniform float uTheme;
 
 const float VIEW = ${VIEW_DISTANCE.toFixed(1)};
-const float OVERSCAN = ${OVERSCAN.toFixed(2)};
-const float CONTENT = 46.0;
 
 float hash(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -207,7 +115,6 @@ float strip(vec2 q, vec2 center, vec2 dir, float halfWidth, vec2 sigma) {
 }
 
 const vec2 SWEEP = vec2(0.5, 0.86);
-const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
 float softbox(vec2 q, vec2 sigma) {
   float key = strip(q, vec2(-0.1, -0.16), normalize(SWEEP), 0.022, sigma + 0.018);
@@ -220,29 +127,6 @@ float room(vec2 q, vec2 sigma) {
   float fall = smoothstep(-0.55, 0.5, q.y);
   float flag = strip(q, vec2(0.24, -0.02), normalize(SWEEP), 0.09, sigma + 0.08);
   return mix(0.85, 0.12, fall) * (1.0 - 0.6 * flag);
-}
-
-vec4 sampleEnv(vec2 uv) {
-  vec2 st = uv * uEnvSize - 0.5;
-  vec2 i = floor(st);
-  vec2 f = st - i;
-  vec2 f2 = f * f;
-  vec2 f3 = f2 * f;
-  vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
-  vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
-  vec2 w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0;
-  vec2 w3 = f3 / 6.0;
-  vec2 g0 = w0 + w1;
-  vec2 g1 = w2 + w3;
-  vec2 c0 = (i + 0.5 + w1 / g0 - 1.0) / uEnvSize;
-  vec2 c1 = (i + 0.5 + w3 / g1 + 1.0) / uEnvSize;
-  vec4 a = texture(uEnv, c0) * g0.x + texture(uEnv, vec2(c1.x, c0.y)) * g1.x;
-  vec4 b = texture(uEnv, vec2(c0.x, c1.y)) * g0.x + texture(uEnv, c1) * g1.x;
-  return a * g0.y + b * g1.y;
-}
-
-vec3 toLinear(vec3 c) {
-  return pow(max(c, 0.0), vec3(2.2));
 }
 
 void main() {
@@ -289,14 +173,7 @@ void main() {
   vec2 sigma = sqrt(vec2(uBlur / VIEW) * vec2(uBlur / VIEW) + footprint * footprint * 0.5);
   sigma += vec2(0.004, 0.05) * uRough;
 
-  vec2 shift = clamp((q - p / VIEW) * CONTENT + ripple * 10.0, -uSize, uSize);
-  vec2 cp = (p + shift) / (uSize * OVERSCAN);
-  vec4 reflected = uCapture > 0.0 ? sampleEnv(vec2(0.5 + cp.x, 0.5 - cp.y)) : vec4(0.0, 0.0, 0.0, 1.0);
-  vec3 captured = toLinear(reflected.rgb) * (0.5 / max(pow(reflected.a, 2.2), 0.02));
-  captured = mix(vec3(dot(captured, LUMA)), captured, 1.0 - uGray);
-  captured = pow(max(captured * 1.2, 0.0), vec3(mix(2.0, 1.5, uTheme)));
-
-  vec3 scene = mix(vec3(room(q, sigma)), captured, uCapture * (1.0 - chamfer) * mix(1.0, 0.6, uTheme));
+  vec3 scene = vec3(room(q, sigma));
   scene *= 1.0 + (grain - 0.5) * brush * 0.3;
 
   vec2 toPointer = (uPointer - p) / (120.0 + uBlur * 4.0);
@@ -306,9 +183,7 @@ void main() {
   float glare = (exp(-reach * 1.6) + exp(-reach * 0.35) * 0.15) * glint * uGlare * (1.0 + 0.8 * (grain - 0.5) * brush);
   float highlight = (softbox(q, sigma) * uShine + glare) * mix(0.4, 1.0, uMetal);
 
-  vec3 dark = vec3(0.005, 0.005, 0.006) + uTint * (scene * 0.05 * uMetal + highlight * 0.36);
-  vec3 light = uTint * (vec3(0.83, 0.83, 0.85) * (1.0 - 0.45 * uMetal * (1.0 - clamp(scene, 0.0, 1.0))) + highlight * 0.35);
-  vec3 color = mix(dark, light, uTheme);
+  vec3 color = vec3(0.005, 0.005, 0.006) + uTint * (scene * 0.05 * uMetal + highlight * 0.36);
   color = min(color, 0.7) + 0.3 * (1.0 - exp(-max(color - 0.7, 0.0) / 0.3));
   color = pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2));
 
@@ -318,13 +193,10 @@ void main() {
 }`;
 
 export const DEFAULT_REFLECTIVE_CARD_PROPS = {
-  theme: 'dark',
-  webcam: false,
   tint: '#ffffff',
   metalness: 1,
   roughness: 0.3,
   blurStrength: 6,
-  grayscale: 1,
   warp: 0.6,
   warpScale: 1,
   shine: 1,
@@ -336,5 +208,4 @@ export const DEFAULT_REFLECTIVE_CARD_PROPS = {
   width: 320,
   height: 500,
   radius: 24,
-  className: '',
 } as const;

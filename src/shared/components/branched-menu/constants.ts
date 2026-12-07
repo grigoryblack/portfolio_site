@@ -1,25 +1,25 @@
-import type { BranchedMenuProps } from './types';
+import type { BranchedMenuItem } from './types';
 
 export const PAD = 6;
 export const MARK = 16;
 
-export const DEFAULT_BRANCHED_MENU_PROPS: Required<
-  Omit<BranchedMenuProps, 'onSelect' | 'onToggle' | 'defaultActive' | 'activeValue' | 'className'>
-> = {
-  items: [],
-  defaultOpen: 0,
+/** геометрия и тайминги меню — внутренние константы, параметризация не нужна */
+export const ROW_HEIGHT = 36;
+export const INDENT = 40;
+export const TRUNK = 14;
+export const RADIUS = 10;
+export const LINE_WIDTH = 1.5;
+export const FONT_SIZE = 14;
+export const DRAW_MS = 400;
+export const FOLD_MS = 300;
+
+export const DEFAULT_BRANCHED_MENU_PROPS = {
+  items: [] as BranchedMenuItem[],
+  defaultOpen: 0 as number | number[],
   color: '#f5f5f5',
   accentColor: '#f5f5f5',
   lineColor: '#3f3f46',
   width: 240,
-  rowHeight: 36,
-  indent: 40,
-  trunk: 14,
-  radius: 10,
-  lineWidth: 1.5,
-  fontSize: 14,
-  drawDuration: 400,
-  foldDuration: 300,
 };
 
 export const toSet = (open: number | number[]) =>

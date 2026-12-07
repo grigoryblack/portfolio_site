@@ -2,15 +2,10 @@ import type { CSSProperties, ReactNode } from 'react';
 
 export interface ReflectiveCardProps {
   children?: ReactNode;
-  theme?: 'dark' | 'light';
-  videoSrc?: string;
-  webcam?: boolean;
-  onWebcamError?: (error: Error) => void;
   tint?: string;
   metalness?: number;
   roughness?: number;
   blurStrength?: number;
-  grayscale?: number;
   warp?: number;
   warpScale?: number;
   shine?: number;
@@ -22,7 +17,6 @@ export interface ReflectiveCardProps {
   width?: number | string;
   height?: number | string;
   radius?: number;
-  className?: string;
   style?: CSSProperties;
 }
 
@@ -31,7 +25,6 @@ export interface Settings {
   metalness: number;
   roughness: number;
   blurStrength: number;
-  grayscale: number;
   warp: number;
   warpScale: number;
   shine: number;
@@ -40,29 +33,7 @@ export interface Settings {
   enableTilt: boolean;
   tiltStrength: number;
   radius: number;
-  theme: number;
   intro: boolean;
-}
-
-export interface Source {
-  element: HTMLVideoElement;
-  src: string;
-  time: number;
-  ready: boolean;
-  failed: boolean;
-  width: number;
-  height: number;
-  mix: number;
-}
-
-export interface EnvFrame {
-  width: number;
-  height: number;
-  scale: number;
-  blur: number;
-  roughness: number;
-  video: Source;
-  cam: Source;
 }
 
 export interface PlateFrame {
@@ -70,7 +41,6 @@ export interface PlateFrame {
   height: number;
   rotateX: number;
   rotateY: number;
-  capture: number;
   glare: number;
   pointerX: number;
   pointerY: number;
@@ -83,12 +53,3 @@ export interface Program {
   program: WebGLProgram;
   uniforms: Uniforms;
 }
-
-export interface Target {
-  texture: WebGLTexture | null;
-  framebuffer: WebGLFramebuffer | null;
-  width: number;
-  height: number;
-}
-
-export type SourceKey = 'video' | 'cam';

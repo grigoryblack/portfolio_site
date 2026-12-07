@@ -20,7 +20,6 @@ export const TechCard = ({ tech }: { tech: StackTech }) => {
         blurStrength={6}
         shine={1}
         glare={0.5}
-        grayscale={1}
         warp={0.6}
         warpScale={1}
         bevel={3}

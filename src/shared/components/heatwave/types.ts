@@ -4,7 +4,6 @@ export type HeatwaveSource = 'bottom' | 'top' | 'left' | 'right' | 'center';
 
 export interface HeatwaveProps extends HTMLAttributes<HTMLDivElement> {
   colors?: string[];
-  backgroundColor?: string;
   source?: HeatwaveSource;
   tilt?: number;
   spacing?: number;
@@ -23,8 +22,6 @@ export interface HeatwaveProps extends HTMLAttributes<HTMLDivElement> {
   mouseInteraction?: boolean;
   mouseStrength?: number;
   clickWave?: boolean;
-  paused?: boolean;
-  dpr?: number;
 }
 
 export interface HeatwaveSettings {

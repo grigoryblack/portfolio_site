@@ -2,7 +2,18 @@
 
 import { createElement, type CSSProperties } from 'react';
 
-import { DEFAULT_BRANCHED_MENU_PROPS, MARK } from './constants';
+import {
+  DEFAULT_BRANCHED_MENU_PROPS,
+  DRAW_MS,
+  FOLD_MS,
+  FONT_SIZE,
+  INDENT,
+  LINE_WIDTH,
+  MARK,
+  RADIUS,
+  ROW_HEIGHT,
+  TRUNK,
+} from './constants';
 import { useBranchedMenu } from './hooks/useBranchedMenu';
 import type { BranchedMenuProps } from './types';
 
@@ -13,64 +24,41 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
     ...DEFAULT_BRANCHED_MENU_PROPS,
     ...Object.fromEntries(Object.entries(rawProps).filter(([, v]) => v !== undefined)),
   };
-  const {
-    items,
-    defaultOpen,
-    defaultActive,
-    activeValue,
-    onSelect,
-    onToggle,
-    color,
-    accentColor,
-    lineColor,
-    width,
-    rowHeight,
-    indent,
-    trunk,
-    radius,
-    lineWidth,
-    fontSize,
-    drawDuration,
-    foldDuration,
-    className,
-  } = props as Required<Omit<BranchedMenuProps, 'onSelect' | 'onToggle' | 'className'>> & BranchedMenuProps;
+  const { items, defaultOpen, color, accentColor, lineColor, width } = props;
+  const { activeValue, onSelect } = rawProps;
 
   const { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY } = useBranchedMenu({
     items,
     defaultOpen,
-    defaultActive,
     activeValue,
     onSelect,
-    onToggle,
-    rowHeight,
-    fontSize,
   });
 
-  const r = Math.min(radius, rowHeight / 2 - 2);
-  const endX = indent - 8;
+  const r = Math.min(RADIUS, ROW_HEIGHT / 2 - 2);
+  const endX = INDENT - 8;
   const branch = (k: number) =>
-    `M ${trunk} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
+    `M ${TRUNK} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX}`;
   const reach = (k: number) =>
-    `M ${trunk} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
-  const length = (k: number) => rowY(k) - r + (Math.PI * r) / 2 + (endX - trunk - r);
+    `M ${TRUNK} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX}`;
+  const length = (k: number) => rowY(k) - r + (Math.PI * r) / 2 + (endX - TRUNK - r);
 
   return (
     <nav
       ref={navRef}
-      className={`relative flex w-fit max-w-[min(var(--bm-w),100%)] flex-col pl-3.5 leading-[1.2] [color:var(--bm-ink)] [font-family:inherit] [font-size:var(--bm-font)] before:absolute before:top-2 before:bottom-0 before:left-0 before:w-0.5 before:rounded-[1px] before:[background:linear-gradient(to_bottom,var(--bm-line)_0%,var(--bm-line)_55%,transparent_100%)] before:content-['']${className ? ` ${className}` : ''}`}
+      className={`relative flex w-fit max-w-[min(var(--bm-w),100%)] flex-col pl-3.5 leading-[1.2] [color:var(--bm-ink)] [font-family:inherit] [font-size:var(--bm-font)] before:absolute before:top-2 before:bottom-0 before:left-0 before:w-0.5 before:rounded-[1px] before:[background:linear-gradient(to_bottom,var(--bm-line)_0%,var(--bm-line)_55%,transparent_100%)] before:content-['']`}
       style={
         {
           '--bm-w': `${width}px`,
           '--bm-ink': color,
           '--bm-accent': accentColor,
           '--bm-line': lineColor,
-          '--bm-font': `${fontSize}px`,
-          '--bm-row': `${rowHeight}px`,
-          '--bm-indent': `${indent}px`,
-          '--bm-line-w': lineWidth,
-          '--bm-draw': `${drawDuration}ms`,
+          '--bm-font': `${FONT_SIZE}px`,
+          '--bm-row': `${ROW_HEIGHT}px`,
+          '--bm-indent': `${INDENT}px`,
+          '--bm-line-w': LINE_WIDTH,
+          '--bm-draw': `${DRAW_MS}ms`,
           '--bm-muted': `color-mix(in srgb, ${color} 55%, transparent)`,
-          '--bm-fold': `${foldDuration}ms`,
+          '--bm-fold': `${FOLD_MS}ms`,
         } as CSSProperties
       }
     >
@@ -114,13 +102,13 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
                   <div className='relative box-border py-1.5' style={{ height: bodyH }}>
                     <svg
                       className='pointer-events-none absolute top-0 left-0 overflow-visible opacity-0 [transition:opacity_200ms_ease] group-data-[open]/section:opacity-100 group-data-[open]/section:[transition:opacity_250ms_ease_100ms]'
-                      width={indent}
+                      width={INDENT}
                       height={bodyH}
                       aria-hidden='true'
                     >
                       <path
                         className='fill-none [stroke:var(--bm-line)] [stroke-width:var(--bm-line-w)] [stroke-linecap:round] [stroke-linejoin:round]'
-                        d={`M ${trunk} 0 V ${rowY(kids.length - 1) - r}`}
+                        d={`M ${TRUNK} 0 V ${rowY(kids.length - 1) - r}`}
                       />
 
                       {kids.map((kid, k) => (

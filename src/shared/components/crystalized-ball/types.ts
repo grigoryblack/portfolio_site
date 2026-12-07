@@ -1,9 +1,6 @@
-import type { CSSProperties } from 'react';
-
 export type Preset = 'plasma' | 'aurora' | 'nebula' | 'ember' | 'frost' | 'solar' | 'eclipse' | 'abyss';
 export type Motion = 'rise' | 'fall' | 'drift' | 'orbit';
 export type ParticleShape = 'square' | 'round';
-export type Theme = 'dark' | 'light';
 export type Rgb = [number, number, number];
 
 export interface PresetValues {
@@ -26,15 +23,8 @@ export interface PresetValues {
 
 export interface CrystalizedBallProps extends Partial<PresetValues> {
   preset?: Preset;
-  theme?: Theme;
   size?: number;
-  speed?: number;
   interactive?: boolean;
-  hoverStrength?: number;
-  intro?: boolean;
-  paused?: boolean;
-  className?: string;
-  style?: CSSProperties;
 }
 
 export interface Palette {

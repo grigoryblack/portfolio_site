@@ -2,50 +2,23 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import { PAD, toSet } from '../constants';
+import { FONT_SIZE, PAD, ROW_HEIGHT, toSet } from '../constants';
 import type { BranchedMenuChild, BranchedMenuItem, BranchedMenuProps } from '../types';
 
-type Picked = Pick<
-  BranchedMenuProps,
-  | 'items'
-  | 'defaultOpen'
-  | 'defaultActive'
-  | 'activeValue'
-  | 'onSelect'
-  | 'onToggle'
-  | 'rowHeight'
-  | 'fontSize'
->;
+type Picked = Pick<BranchedMenuProps, 'items' | 'defaultOpen' | 'activeValue' | 'onSelect'>;
 
-export function useBranchedMenu({
-  items = [],
-  defaultOpen = 0,
-  defaultActive = '',
-  activeValue,
-  onSelect,
-  onToggle,
-  rowHeight = 36,
-  fontSize = 14,
-}: Picked) {
+export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSelect }: Picked) {
   const [open, setOpen] = useState<Set<number>>(() => toSet(defaultOpen));
-  const [internalActive, setInternalActive] = useState(() => {
-    if (defaultActive) return defaultActive;
-
-    const first = items.find((it, i) => it.children && toSet(defaultOpen).has(i));
-
-    return first?.children?.[0]?.value ?? '';
-  });
   const navRef = useRef<HTMLElement>(null);
   const heads = useRef<(HTMLButtonElement | null)[]>([]);
   const markerRef = useRef<HTMLSpanElement>(null);
   const latest = useRef<{
     onSelect?: BranchedMenuProps['onSelect'];
-    onToggle?: BranchedMenuProps['onToggle'];
   }>({});
 
-  latest.current = { onSelect, onToggle };
+  latest.current = { onSelect };
 
-  const active = activeValue !== undefined ? activeValue : internalActive;
+  const active = activeValue ?? '';
   const activeSection = items.findIndex((it) => it.children?.some((kid) => kid.value === active));
   const markerShown = activeSection >= 0 && open.has(activeSection);
 
@@ -85,10 +58,9 @@ export function useBranchedMenu({
     if (navRef.current) ro.observe(navRef.current);
 
     return () => ro.disconnect();
-  }, [activeSection, markerShown, items, fontSize, rowHeight]);
+  }, [activeSection, markerShown, items]);
 
   const select = (value: string, item: BranchedMenuChild | BranchedMenuItem) => {
-    setInternalActive(value);
     latest.current.onSelect?.(value, item);
   };
 
@@ -100,14 +72,12 @@ export function useBranchedMenu({
       if (isOpen) next.add(i);
       else next.delete(i);
 
-      latest.current.onToggle?.(i, isOpen);
-
       return next;
     });
   };
 
-  const bodyHeight = (count: number) => PAD * 2 + count * rowHeight;
-  const rowY = (k: number) => PAD + k * rowHeight + rowHeight / 2;
+  const bodyHeight = (count: number) => PAD * 2 + count * ROW_HEIGHT;
+  const rowY = (k: number) => PAD + k * ROW_HEIGHT + ROW_HEIGHT / 2;
 
   return { navRef, heads, markerRef, open, active, select, toggle, bodyHeight, rowY };
 }

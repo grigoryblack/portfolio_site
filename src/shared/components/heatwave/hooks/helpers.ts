@@ -18,7 +18,9 @@ export function buildSettings(s: HeatwaveSettings): HeatwaveSettings {
   return {
     ...s,
     colors: palette,
-    backgroundColor: String(s.backgroundColor || 'transparent'),
+    backgroundColor: 'transparent',
+    paused: false,
+    dpr: undefined,
     source: (SOURCES.includes(s.source) ? s.source : 'bottom') as HeatwaveSource,
     tilt: clamp(num(s.tilt, 0), -180, 180),
     spacing: clamp(num(s.spacing, 1), 0.2, 4),

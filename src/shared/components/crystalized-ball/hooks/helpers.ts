@@ -60,29 +60,7 @@ const withLightness = (rgb: Rgb, hue: number, lightness: number, chroma: number)
   return fromOklab([clamp(lightness, 0, 1), c * Math.cos(h), c * Math.sin(h)]);
 };
 
-export const buildPalette = (color: Rgb, light: boolean): Palette => {
-  if (light) {
-    const ink = withLightness(color, 0, Math.min(toOklab(color)[0], 0.62), 1.15);
-
-    return {
-      rim: ink,
-      rimHot: ink,
-      rimMid: ink,
-      rimDeep: withLightness(color, 0, 0.72, 0.8),
-      spark: withLightness(color, 0, 0.6, 1.2),
-      sparkGlow: withLightness(color, 0, 0.78, 0.8),
-      haze: withLightness(color, 0, 0.8, 0.6),
-      edge: withLightness(color, 0, 0.72, 0.8),
-      tones: [
-        withLightness(color, 0, 0.56, 1.1),
-        withLightness(color, 16, 0.6, 1.05),
-        withLightness(color, -16, 0.5, 1.1),
-        withLightness(color, 0, 0.66, 0.9),
-        withLightness(color, 0, 0.74, 0.7),
-      ],
-    };
-  }
-
+export const buildPalette = (color: Rgb): Palette => {
   return {
     rim: color,
     rimHot: mixColor(color, WHITE, 0.72),

@@ -9,7 +9,6 @@ export const DEFAULT_COLORS = ['#0c0c0e', '#45454d', '#9d9da6', '#e4e4e7', '#dcf
 
 export const DEFAULT_HEATWAVE_PROPS = {
   colors: DEFAULT_COLORS,
-  backgroundColor: 'transparent',
   source: 'bottom' as HeatwaveSource,
   tilt: 0,
   spacing: 1,
@@ -28,7 +27,6 @@ export const DEFAULT_HEATWAVE_PROPS = {
   mouseInteraction: true,
   mouseStrength: 1,
   clickWave: true,
-  paused: false,
 } satisfies Partial<HeatwaveProps>;
 
 export const VERTEX = `#version 300 es

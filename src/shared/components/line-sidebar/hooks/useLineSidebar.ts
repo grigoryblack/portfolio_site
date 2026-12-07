@@ -5,36 +5,28 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FALLOFF_CURVES } from '../constants';
 import type { LineSidebarItem, LineSidebarProps } from '../types';
 
-type Picked = Pick<
-  LineSidebarProps,
-  'proximityRadius' | 'falloff' | 'smoothing' | 'defaultActive' | 'onItemClick'
->;
+type Picked = Pick<LineSidebarProps, 'proximityRadius' | 'falloff' | 'onItemClick'>;
 
-export function useLineSidebar({
-  proximityRadius = 100,
-  falloff = 'smooth',
-  smoothing = 100,
-  defaultActive = null,
-  onItemClick,
-}: Picked) {
+/** инерция подсветки (мс) и стартовый активный индекс зашиты — параметризация не использовалась */
+const SMOOTHING = 100;
+
+export function useLineSidebar({ proximityRadius = 100, falloff = 'smooth', onItemClick }: Picked) {
   const listRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const targetsRef = useRef<number[]>([]);
   const currentRef = useRef<number[]>([]);
   const rafRef = useRef<number | null>(null);
   const lastRef = useRef(0);
-  const activeRef = useRef<number | null>(defaultActive);
-  const smoothingRef = useRef(smoothing);
-  const [activeIndex, setActiveIndex] = useState<number | null>(defaultActive);
+  const activeRef = useRef<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   activeRef.current = activeIndex;
-  smoothingRef.current = smoothing;
 
   const runFrame = useCallback((now: number) => {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
 
     lastRef.current = now;
-    const tau = Math.max(smoothingRef.current, 1) / 1000;
+    const tau = SMOOTHING / 1000;
     const k = 1 - Math.exp(-dt / tau);
 
     let moving = false;
