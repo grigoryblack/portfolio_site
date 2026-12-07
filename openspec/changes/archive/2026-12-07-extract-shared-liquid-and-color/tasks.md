@@ -25,4 +25,4 @@
 ## 4. Финализация
 
 - [x] 4.1 Обновить openspec specs liquid-ui-kit дельтой
-- [ ] 4.2 openspec validate и архивация изменения после приёмки
+- [x] 4.2 openspec validate и архивация изменения после приёмки
