@@ -9,11 +9,17 @@ import {
   GitBranch,
   Layers,
   Leaf,
+  Link2,
+  Network,
+  Plug,
+  Puzzle,
   Radio,
+  ScrollText,
   Server,
   Sparkles,
   TerminalSquare,
   Triangle,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -33,6 +39,12 @@ export const STACK_ICONS: Record<string, LucideIcon> = {
   git: GitBranch,
   storybook: BookOpen,
   ai: Sparkles,
+  mcp: Plug,
+  langchain: Link2,
+  langgraph: Workflow,
+  openspec: ScrollText,
+  skills: Puzzle,
+  multiagents: Network,
 };
 
 export const DEFAULT_OPEN_GROUPS = [0, 1, 2];

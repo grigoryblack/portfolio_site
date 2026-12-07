@@ -256,12 +256,53 @@
             "label": "Storybook",
             "level": "introduced at Callibri",
             "desc": "Introduced Storybook to standardize UI components at Callibri — a single catalog for design and development."
-          },
+          }
+        ]
+      },
+      {
+        "label": "AI & agentic systems",
+        "items": [
           {
             "value": "ai",
             "label": "AI tools",
             "level": "daily driver",
             "desc": "Agentic AI tools in everyday development: Claude, GPT and Copilot for code generation, reviews, test writing and legacy analysis. They speed up the routine — architecture and decisions stay mine."
+          },
+          {
+            "value": "mcp",
+            "label": "MCP",
+            "level": "daily driver",
+            "desc": "Model Context Protocol as the standard way to wire agents to tools: self-hosted GitLab, Linear and the browser are connected to the agent through MCP servers — merge request reviews, issues and data flow straight from the editor, no manual context copying."
+          },
+          {
+            "value": "langchain",
+            "label": "LangChain",
+            "level": "production",
+            "desc": "LLM pipelines: prompt chains, schema-validated structured output, RAG over knowledge bases, response streaming. A single interface on top of OpenAI, Anthropic and local models."
+          },
+          {
+            "value": "langgraph",
+            "label": "LangGraph",
+            "level": "production",
+            "desc": "Stateful agents on state graphs: branching, conditional loops, human-in-the-loop, persistence. I reach for it where a linear LangChain pipeline is no longer enough."
+          },
+          {
+            "value": "openspec",
+            "label": "OpenSpec",
+            "level": "daily driver",
+            "desc": "Spec-driven development with agents: proposal → specs → tasks → archive, the full decision history lives in the repo. This very site is built that way — the liquid-ui-kit spec sits next to the code."
+          },
+          {
+            "value": "skills",
+            "label": "Agent Skills",
+            "level": "custom skills",
+            "desc": "I write custom agent skills: gitlab-mr-review and gitlab-mr-feedback automate reviews in self-hosted GitLab, project skills encode team conventions — the agent follows them without reminders."
+          },
+          {
+            "value": "multiagents",
+            "label": "Multi-agent systems",
+            "level": "daily driver",
+            "desc": "Orchestrating parallel subagents: decomposing tasks into independent workers, background research, merging results without file conflicts."
           }
         ]
       }

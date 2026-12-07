@@ -18,7 +18,7 @@ export const StackSection = () => {
   const isDesktop = useIsDesktop();
 
   return (
-    <div className='mt-10 grid w-full gap-x-10 gap-y-6 md:grid-cols-4'>
+    <div className='mt-10 grid w-full gap-x-6 gap-y-6 md:grid-cols-5'>
       {groups.map((group, gi) => (
         <div key={group.label} className='flex flex-col gap-6'>
           <BranchedMenu
@@ -36,7 +36,7 @@ export const StackSection = () => {
       ))}
 
       {isDesktop && activeTech ? (
-        <div className='md:col-start-4 md:row-start-1'>
+        <div className='md:col-start-5 md:row-start-1'>
           <TechCard tech={activeTech} />
         </div>
       ) : null}
