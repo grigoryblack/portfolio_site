@@ -280,6 +280,12 @@
             "desc": "REST API и сервисы для CRM МЕДИКОС: интеграции с лабораториями, обработка данных пациентов."
           },
           {
+            "value": "express",
+            "label": "Express.js",
+            "level": "production",
+            "desc": "Лёгкие REST API и микросервисы: middleware-пайплайны, роутинг, интеграции — там, где NestJS избыточен."
+          },
+          {
             "value": "nestjs",
             "label": "NestJS",
             "level": "production",
@@ -298,10 +304,67 @@
             "desc": "Часть backend-стека CRM МЕДИКОС в production: интеграционные сервисы клиники."
           },
           {
-            "value": "postgresql",
-            "label": "PostgreSQL",
-            "level": "production",
-            "desc": "Основная БД во всех проектах: проектирование схем, оптимизация запросов аналитики, миграции."
+            "section": "Базы данных",
+            "items": [
+              {
+                "value": "postgresql",
+                "label": "PostgreSQL",
+                "level": "production",
+                "desc": "Основная БД во всех проектах: проектирование схем, оптимизация запросов аналитики, миграции."
+              },
+              {
+                "value": "mongodb",
+                "label": "MongoDB",
+                "level": "production",
+                "desc": "Документоориентированное хранение для гибких схем: события, логи, данные с переменной структурой."
+              },
+              {
+                "value": "mariadb",
+                "label": "MariaDB",
+                "level": "production",
+                "desc": "Реляционная классика: InnoDB, репликация, миграции с MySQL-совместимых систем."
+              },
+              {
+                "value": "redis",
+                "label": "Redis",
+                "level": "production",
+                "desc": "Кэширование и быстрые структуры данных: сессии, rate limiting, очереди, инвалидация кэша аналитики."
+              }
+            ]
+          },
+          {
+            "section": "ORM и валидация",
+            "items": [
+              {
+                "value": "prisma",
+                "label": "Prisma",
+                "level": "production",
+                "desc": "Типобезопасный доступ к БД: схема как источник правды, миграции, автогенерация типов для TypeScript."
+              },
+              {
+                "value": "zod",
+                "label": "Zod",
+                "level": "production",
+                "desc": "Валидация контрактов на границах: парсинг запросов и env, вывод типов из схем — одна схема вместо двух проверок."
+              }
+            ]
+          },
+          {
+            "section": "Инструменты",
+            "items": [
+              {
+                "value": "postman",
+                "label": "Postman",
+                "level": "production",
+                "desc": "Отладка и документирование API: коллекции с окружениями, автотесты ответов, шаринг с командой."
+              },
+              {
+                "value": "swagger",
+                "label": "Swagger",
+                "level": "production",
+                "desc": "Контракты API как код: генерация документации из схем, sandbox для фронтенда, единый источник правды."
+              }
+            ]
           }
         ]
       },

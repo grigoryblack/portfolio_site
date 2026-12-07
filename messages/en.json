@@ -280,6 +280,12 @@
             "desc": "REST APIs and services for the MEDICOS CRM: laboratory integrations, patient data processing."
           },
           {
+            "value": "express",
+            "label": "Express.js",
+            "level": "production",
+            "desc": "Lightweight REST APIs and microservices: middleware pipelines, routing, integrations — where NestJS would be overkill."
+          },
+          {
             "value": "nestjs",
             "label": "NestJS",
             "level": "production",
@@ -298,10 +304,67 @@
             "desc": "Part of the MEDICOS CRM backend stack in production: clinic integration services."
           },
           {
-            "value": "postgresql",
-            "label": "PostgreSQL",
-            "level": "production",
-            "desc": "Primary database in every project: schema design, analytics query optimization, migrations."
+            "section": "Databases",
+            "items": [
+              {
+                "value": "postgresql",
+                "label": "PostgreSQL",
+                "level": "production",
+                "desc": "Primary database in every project: schema design, analytics query optimization, migrations."
+              },
+              {
+                "value": "mongodb",
+                "label": "MongoDB",
+                "level": "production",
+                "desc": "Document-oriented storage for flexible schemas: events, logs, data with variable structure."
+              },
+              {
+                "value": "mariadb",
+                "label": "MariaDB",
+                "level": "production",
+                "desc": "Relational classic: InnoDB, replication, migrations from MySQL-compatible systems."
+              },
+              {
+                "value": "redis",
+                "label": "Redis",
+                "level": "production",
+                "desc": "Caching and fast data structures: sessions, rate limiting, queues, analytics cache invalidation."
+              }
+            ]
+          },
+          {
+            "section": "ORM & validation",
+            "items": [
+              {
+                "value": "prisma",
+                "label": "Prisma",
+                "level": "production",
+                "desc": "Type-safe database access: schema as the source of truth, migrations, type generation for TypeScript."
+              },
+              {
+                "value": "zod",
+                "label": "Zod",
+                "level": "production",
+                "desc": "Contract validation at the boundaries: parsing requests and env, inferring types from schemas — one schema instead of two checks."
+              }
+            ]
+          },
+          {
+            "section": "Tools",
+            "items": [
+              {
+                "value": "postman",
+                "label": "Postman",
+                "level": "production",
+                "desc": "API debugging and documentation: collections with environments, response tests, sharing with the team."
+              },
+              {
+                "value": "swagger",
+                "label": "Swagger",
+                "level": "production",
+                "desc": "API contracts as code: documentation generated from schemas, a sandbox for the frontend, a single source of truth."
+              }
+            ]
           }
         ]
       },
