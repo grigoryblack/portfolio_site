@@ -5,6 +5,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { FONT_SIZE, PAD, ROW_HEIGHT, toSet } from '../constants';
 import type { BranchedMenuChild, BranchedMenuItem, BranchedMenuProps } from '../types';
 
+import { hasValueDeep } from './helpers';
+
 type Picked = Pick<BranchedMenuProps, 'items' | 'defaultOpen' | 'activeValue' | 'onSelect'>;
 
 export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSelect }: Picked) {
@@ -19,7 +21,7 @@ export function useBranchedMenu({ items = [], defaultOpen = 0, activeValue, onSe
   latest.current = { onSelect };
 
   const active = activeValue ?? '';
-  const activeSection = items.findIndex((it) => it.children?.some((kid) => kid.value === active));
+  const activeSection = items.findIndex((it) => hasValueDeep(it.children, active));
   const markerShown = activeSection >= 0 && open.has(activeSection);
 
   useLayoutEffect(() => {

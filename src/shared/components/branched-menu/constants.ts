@@ -6,6 +6,7 @@ export const MARK = 16;
 /** геометрия и тайминги меню — внутренние константы, параметризация не нужна */
 export const ROW_HEIGHT = 36;
 export const INDENT = 40;
+export const DEPTH2_OFFSET = 20;
 export const TRUNK = 14;
 export const RADIUS = 10;
 export const LINE_WIDTH = 1.5;

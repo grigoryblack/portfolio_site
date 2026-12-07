@@ -5,7 +5,14 @@ export interface StackTech {
   level: string;
 }
 
+export interface StackSubsection {
+  section: string;
+  items: StackTech[];
+}
+
+export type StackEntry = StackTech | StackSubsection;
+
 export interface StackGroup {
   label: string;
-  items: StackTech[];
+  items: StackEntry[];
 }

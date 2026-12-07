@@ -6,11 +6,24 @@ export interface BranchedMenuChild {
   icon?: LucideIcon;
 }
 
+/** подраздел внутри группы: заголовок с листовыми пунктами, без своего значения */
+export interface BranchedMenuSubsection {
+  label: string;
+  children: BranchedMenuChild[];
+}
+
+export type BranchedMenuEntry = BranchedMenuChild | BranchedMenuSubsection;
+
 export interface BranchedMenuItem {
   label: string;
   value?: string;
-  children?: BranchedMenuChild[];
+  children?: BranchedMenuEntry[];
 }
+
+/** плоская строка тела группы: заголовок подраздела или лист глубины 1-2 */
+export type BranchedMenuRow =
+  | { kind: 'section'; key: string; label: string }
+  | { kind: 'leaf'; key: string; child: BranchedMenuChild; depth: 1 | 2 };
 
 export interface BranchedMenuProps {
   items?: BranchedMenuItem[];

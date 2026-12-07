@@ -170,22 +170,62 @@
             "desc": "Основной инструмент интерфейсов: продукты Callibri, консоль телеметрии SLOT, CRM МЕДИКОС. Сложные формы, realtime-данные, производительность тяжёлых экранов."
           },
           {
-            "value": "typescript",
-            "label": "TypeScript",
-            "level": "core · 5+ лет",
-            "desc": "Весь production-код строго типизирован: контракты API, discriminated unions для состояний, типобезопасные формы и сторы."
-          },
-          {
             "value": "nextjs",
             "label": "Next.js",
             "level": "production",
             "desc": "SSR/SSG-сайты и этот портфолио-сайт: app router, интернационализация, оптимизация загрузки. На корпоративном сайте CableWalker поднял SEO до 99%."
           },
           {
-            "value": "redux",
-            "label": "Redux Toolkit",
-            "level": "production",
-            "desc": "Управление состоянием в продуктах Callibri: редизайн Мультитрекинга и Email-трекинга, кеширование, нормализованные сторы."
+            "section": "Языки",
+            "items": [
+              {
+                "value": "javascript",
+                "label": "JavaScript",
+                "level": "core · 5+ лет",
+                "desc": "ES2023+: асинхронность, замыкания, прототипы — уверенно работаю с языком напрямую, без оглядки на фреймворки."
+              },
+              {
+                "value": "typescript",
+                "label": "TypeScript",
+                "level": "core · 5+ лет",
+                "desc": "Весь production-код строго типизирован: контракты API, discriminated unions для состояний, типобезопасные формы и сторы."
+              },
+              {
+                "value": "html",
+                "label": "HTML",
+                "level": "core · 5+ лет",
+                "desc": "Семантическая вёрстка и доступность: этот сайт держит 100/100 в Lighthouse accessibility во многом благодаря корректной разметке."
+              },
+              {
+                "value": "css",
+                "label": "CSS / SCSS",
+                "level": "core · 5+ лет",
+                "desc": "Адаптив, анимации и препроцессоры: SCSS-модули в продуктах, современный CSS в новых проектах — контейнерные запросы, :has(), нативные слои каскада."
+              }
+            ]
+          },
+          {
+            "section": "Стейт-менеджеры",
+            "items": [
+              {
+                "value": "redux",
+                "label": "Redux Toolkit",
+                "level": "production",
+                "desc": "Управление состоянием в продуктах Callibri: редизайн Мультитрекинга и Email-трекинга, кеширование, нормализованные сторы."
+              },
+              {
+                "value": "zustand",
+                "label": "Zustand",
+                "level": "production",
+                "desc": "Лёгкие сторы для локального состояния: компактный API без бойлерплейта, селекторы и точечные подписки без лишних ререндеров."
+              },
+              {
+                "value": "tanstackQuery",
+                "label": "TanStack Query",
+                "level": "production",
+                "desc": "Серверное состояние без ручных сторов: кеширование, инвалидация, фоновые обновления и optimistic updates."
+              }
+            ]
           },
           {
             "value": "tailwind",

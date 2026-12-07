@@ -170,22 +170,62 @@
             "desc": "My primary UI tool: Callibri products, the SLOT telemetry console, the MEDICOS CRM. Complex forms, realtime data, heavy-screen performance."
           },
           {
-            "value": "typescript",
-            "label": "TypeScript",
-            "level": "core · 5+ yrs",
-            "desc": "All production code strictly typed: API contracts, discriminated unions for state, type-safe forms and stores."
-          },
-          {
             "value": "nextjs",
             "label": "Next.js",
             "level": "production",
             "desc": "SSR/SSG sites including this portfolio: app router, i18n, load optimization. Raised CableWalker corporate site SEO to 99%."
           },
           {
-            "value": "redux",
-            "label": "Redux Toolkit",
-            "level": "production",
-            "desc": "State management across Callibri products: Multitracking and Email-tracking redesigns, caching, normalized stores."
+            "section": "Languages",
+            "items": [
+              {
+                "value": "javascript",
+                "label": "JavaScript",
+                "level": "core · 5+ years",
+                "desc": "ES2023+: asynchrony, closures, prototypes — confident command of the language itself, no framework crutches."
+              },
+              {
+                "value": "typescript",
+                "label": "TypeScript",
+                "level": "core · 5+ yrs",
+                "desc": "All production code strictly typed: API contracts, discriminated unions for state, type-safe forms and stores."
+              },
+              {
+                "value": "html",
+                "label": "HTML",
+                "level": "core · 5+ years",
+                "desc": "Semantic markup and accessibility: this site holds 100/100 in Lighthouse accessibility largely thanks to proper HTML."
+              },
+              {
+                "value": "css",
+                "label": "CSS / SCSS",
+                "level": "core · 5+ years",
+                "desc": "Responsive design, animations and preprocessors: SCSS modules in production apps, modern CSS in newer projects — container queries, :has(), native cascade layers."
+              }
+            ]
+          },
+          {
+            "section": "State managers",
+            "items": [
+              {
+                "value": "redux",
+                "label": "Redux Toolkit",
+                "level": "production",
+                "desc": "State management across Callibri products: Multitracking and Email-tracking redesigns, caching, normalized stores."
+              },
+              {
+                "value": "zustand",
+                "label": "Zustand",
+                "level": "production",
+                "desc": "Lightweight stores for local state: compact API without boilerplate, selectors and fine-grained subscriptions without extra re-renders."
+              },
+              {
+                "value": "tanstackQuery",
+                "label": "TanStack Query",
+                "level": "production",
+                "desc": "Server state without hand-written stores: caching, invalidation, background refetching and optimistic updates."
+              }
+            ]
           },
           {
             "value": "tailwind",

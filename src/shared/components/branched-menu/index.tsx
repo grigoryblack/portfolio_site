@@ -4,6 +4,7 @@ import { createElement, type CSSProperties } from 'react';
 
 import {
   DEFAULT_BRANCHED_MENU_PROPS,
+  DEPTH2_OFFSET,
   DRAW_MS,
   FOLD_MS,
   FONT_SIZE,
@@ -14,10 +15,11 @@ import {
   ROW_HEIGHT,
   TRUNK,
 } from './constants';
+import { flattenEntries } from './hooks/helpers';
 import { useBranchedMenu } from './hooks/useBranchedMenu';
 import type { BranchedMenuProps } from './types';
 
-export type { BranchedMenuChild, BranchedMenuItem, BranchedMenuProps } from './types';
+export type { BranchedMenuChild, BranchedMenuItem, BranchedMenuProps, BranchedMenuSubsection } from './types';
 
 const BranchedMenu = (rawProps: BranchedMenuProps) => {
   const props = {
@@ -35,12 +37,12 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
   });
 
   const r = Math.min(RADIUS, ROW_HEIGHT / 2 - 2);
-  const endX = INDENT - 8;
-  const branch = (k: number) =>
-    `M ${TRUNK} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX}`;
-  const reach = (k: number) =>
-    `M ${TRUNK} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX}`;
-  const length = (k: number) => rowY(k) - r + (Math.PI * r) / 2 + (endX - TRUNK - r);
+  const endX = (depth: 1 | 2) => INDENT - 8 + (depth === 2 ? DEPTH2_OFFSET : 0);
+  const branch = (k: number, depth: 1 | 2) =>
+    `M ${TRUNK} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX(depth)}`;
+  const reach = (k: number, depth: 1 | 2) =>
+    `M ${TRUNK} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${TRUNK + r} ${rowY(k)} H ${endX(depth)}`;
+  const length = (k: number, depth: 1 | 2) => rowY(k) - r + (Math.PI * r) / 2 + (endX(depth) - TRUNK - r);
 
   return (
     <nav
@@ -74,7 +76,8 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
         const isOpen = kids ? open.has(i) : false;
         const leafValue = item.value ?? item.label;
         const leafActive = !kids && leafValue === active;
-        const bodyH = kids ? bodyHeight(kids.length) : 0;
+        const rows = kids ? flattenEntries(kids) : [];
+        const bodyH = kids ? bodyHeight(rows.length) : 0;
 
         return (
           <div
@@ -108,49 +111,61 @@ const BranchedMenu = (rawProps: BranchedMenuProps) => {
                     >
                       <path
                         className='fill-none [stroke:var(--bm-line)] [stroke-width:var(--bm-line-w)] [stroke-linecap:round] [stroke-linejoin:round]'
-                        d={`M ${TRUNK} 0 V ${rowY(kids.length - 1) - r}`}
+                        d={`M ${TRUNK} 0 V ${rowY(rows.length - 1) - r}`}
                       />
 
-                      {kids.map((kid, k) => (
+                      {rows.map((row, k) => (
                         <path
-                          key={kid.value}
+                          key={row.key}
                           className='fill-none [stroke:var(--bm-line)] [stroke-width:var(--bm-line-w)] [stroke-linecap:round] [stroke-linejoin:round]'
-                          d={branch(k)}
+                          d={branch(k, row.kind === 'leaf' ? row.depth : 1)}
                         />
                       ))}
 
-                      {kids.map((kid, k) => (
-                        <path
-                          key={kid.value}
-                          className='fill-none [stroke:var(--bm-accent)] [stroke-width:var(--bm-line-w)] [stroke-linecap:round] [stroke-linejoin:round] [transition:stroke-dashoffset_var(--bm-draw)_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
-                          d={reach(k)}
-                          style={{
-                            strokeDasharray: length(k),
-                            strokeDashoffset: kid.value === active ? 0 : length(k),
-                          }}
-                        />
-                      ))}
+                      {rows.map((row, k) =>
+                        row.kind === 'leaf' ? (
+                          <path
+                            key={row.key}
+                            className='fill-none [stroke:var(--bm-accent)] [stroke-width:var(--bm-line-w)] [stroke-linecap:round] [stroke-linejoin:round] [transition:stroke-dashoffset_var(--bm-draw)_cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
+                            d={reach(k, row.depth)}
+                            style={{
+                              strokeDasharray: length(k, row.depth),
+                              strokeDashoffset: row.child.value === active ? 0 : length(k, row.depth),
+                            }}
+                          />
+                        ) : null,
+                      )}
                     </svg>
 
-                    {kids.map((kid) => (
-                      <button
-                        key={kid.value}
-                        type='button'
-                        className='m-0 box-border flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent py-0 pr-0 text-left outline-none [height:var(--bm-row)] [padding-left:var(--bm-indent)] [color:var(--bm-muted)] [font-family:inherit] [-webkit-tap-highlight-color:transparent] [transition:color_200ms_ease] hover:[color:var(--bm-ink)] data-[active]:font-medium data-[active]:[color:var(--bm-accent)]'
-                        aria-current={kid.value === active ? 'true' : undefined}
-                        data-active={kid.value === active ? '' : undefined}
-                        tabIndex={isOpen ? 0 : -1}
-                        onClick={() => select(kid.value, kid)}
-                      >
-                        {kid.icon ? (
-                          <span className='inline-flex flex-none' aria-hidden='true'>
-                            {createElement(kid.icon, { size: 16, strokeWidth: 1.8 })}
-                          </span>
-                        ) : null}
+                    {rows.map((row) =>
+                      row.kind === 'section' ? (
+                        <span
+                          key={row.key}
+                          className='box-border flex w-full items-center font-medium tracking-wide uppercase select-none [height:var(--bm-row)] [padding-left:var(--bm-indent)] [color:var(--bm-muted)] [font-size:calc(var(--bm-font)-2px)]'
+                        >
+                          {row.label}
+                        </span>
+                      ) : (
+                        <button
+                          key={row.key}
+                          type='button'
+                          className='m-0 box-border flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent py-0 pr-0 text-left outline-none [height:var(--bm-row)] [padding-left:var(--bm-indent)] [color:var(--bm-muted)] [font-family:inherit] [-webkit-tap-highlight-color:transparent] [transition:color_200ms_ease] hover:[color:var(--bm-ink)] data-[active]:font-medium data-[active]:[color:var(--bm-accent)]'
+                          style={row.depth === 2 ? { paddingLeft: INDENT + DEPTH2_OFFSET } : undefined}
+                          aria-current={row.child.value === active ? 'true' : undefined}
+                          data-active={row.child.value === active ? '' : undefined}
+                          tabIndex={isOpen ? 0 : -1}
+                          onClick={() => select(row.child.value, row.child)}
+                        >
+                          {row.child.icon ? (
+                            <span className='inline-flex flex-none' aria-hidden='true'>
+                              {createElement(row.child.icon, { size: 16, strokeWidth: 1.8 })}
+                            </span>
+                          ) : null}
 
-                        <span className='whitespace-nowrap'>{kid.label}</span>
-                      </button>
-                    ))}
+                          <span className='whitespace-nowrap'>{row.child.label}</span>
+                        </button>
+                      ),
+                    )}
                   </div>
                 </div>
               </div>
