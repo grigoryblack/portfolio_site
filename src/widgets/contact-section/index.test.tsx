@@ -23,7 +23,7 @@ describe('ContactSection', () => {
 
     expect(byHref.get('https://t.me/Grigory_Dr')).toBeTruthy();
     expect(byHref.get('https://www.instagram.com/mask.bright/')).toBeTruthy();
-    expect(byHref.get('https://www.linkedin.com/in/druzhenkovgrigory/')).toBeTruthy();
+    expect(byHref.get('https://www.linkedin.com/in/grigorydruzhenkov/')).toBeTruthy();
     expect(byHref.get('mailto:druzhenkovcv@gmail.com')).toBeTruthy();
     expect(byHref.get('https://github.com/grigoryblack')).toBeTruthy();
     expect(byHref.get('tel:+79127864139')).toBeTruthy();

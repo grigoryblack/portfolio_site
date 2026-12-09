@@ -4,7 +4,7 @@ import { Mail, Send } from 'lucide-react';
 
 export const PROFILE_URLS = {
   github: 'https://github.com/grigoryblack',
-  linkedin: 'https://www.linkedin.com/in/druzhenkovgrigory/',
+  linkedin: 'https://www.linkedin.com/in/grigorydruzhenkov/',
   telegram: 'https://t.me/Grigory_Dr',
   instagram: 'https://www.instagram.com/mask.bright/',
   email: 'druzhenkovcv@gmail.com',

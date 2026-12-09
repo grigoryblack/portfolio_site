@@ -20,7 +20,7 @@ export const CONTACT_LINKS: ContactLink[] = [
   {
     key: 'linkedin',
     platform: 'linkedin',
-    value: 'druzhenkovgrigory',
+    value: 'grigorydruzhenkov',
     href: PROFILE_URLS.linkedin,
     external: true,
   },
