@@ -4,18 +4,6 @@ export const dynamic = 'force-static';
 
 const BASE = 'https://druzhenkovgrigory.ru';
 
-/** секции страницы — анкоры дают «быстрые ссылки» и jump-to в выдаче */
-const SECTIONS = [
-  'about',
-  'work',
-  'case-callibri',
-  'case-simple-it',
-  'case-cablewalker',
-  'case-medicos',
-  'stack',
-  'contact',
-] as const;
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ['ru', 'en'] as const;
   const entries: MetadataRoute.Sitemap = [];
@@ -34,15 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     });
-
-    for (const section of SECTIONS) {
-      entries.push({
-        url: `${BASE}/${locale}/#${section}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: section === 'about' ? 0.9 : 0.7,
-      });
-    }
   }
 
   return entries;
