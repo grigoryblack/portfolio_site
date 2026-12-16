@@ -1,0 +1,23 @@
+# Grigory Druzhenkov — Fullstack Developer
+
+> Personal portfolio of Grigory Druzhenkov, fullstack / frontend / AI-native developer.
+> Five years of production experience: React, Next.js, TypeScript, Node.js,
+> agentic AI development (MCP, LangChain/LangGraph, OpenSpec, multi-agent workflows).
+> The site itself is built spec-driven with AI agents and custom WebGL graphics.
+
+## Site
+
+- [Русская версия](https://druzhenkovgrigory.ru/ru/): основная версия сайта — кейсы, стек, контакты
+- [English version](https://druzhenkovgrigory.ru/en/): English version — cases, stack, contacts
+
+## Resources
+
+- [CV — русский (PDF)](https://druzhenkovgrigory.ru/cv-ru.pdf): резюме на русском
+- [CV — English (PDF)](https://druzhenkovgrigory.ru/cv-en.pdf): resume in English
+- [Source code](https://github.com/grigoryblack/portfolio_site): исходный код этого сайта — Next.js SSG, OpenSpec, самописные шейдеры
+
+## Contact
+
+- [Email](mailto:druzhenkovcv@gmail.com): druzhenkovcv@gmail.com
+- [Telegram](https://t.me/Grigory_Dr): @Grigory_Dr
+- [LinkedIn](https://www.linkedin.com/in/grigorydruzhenkov/): linkedin.com/in/grigorydruzhenkov
