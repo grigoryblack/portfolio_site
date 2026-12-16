@@ -80,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   return (
     <html lang={locale} data-theme='dark'>
       <head>
+        <link rel='ard' href='/ard.json' type='application/json' />
         <link rel='preload' href='/myself.webp' as='image' type='image/webp' fetchPriority='high' />
         <link
           rel='preload'

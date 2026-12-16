@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:druzhenkovgrigory.ru:cv-ru",
+      "displayName": "CV Grigory Druzhenkov (Russian)",
+      "type": "application/pdf",
+      "url": "https://druzhenkovgrigory.ru/cv-ru.pdf",
+      "description": "Резюме Григория Друженкова, fullstack-разработчика — русская версия",
+      "representativeQueries": [
+        "резюме fullstack разработчика",
+        "CV Григория Друженкова",
+        "frontend react разработчик резюме"
+      ],
+      "capabilities": ["resume", "cv", "fullstack-developer"]
+    },
+    {
+      "identifier": "urn:air:druzhenkovgrigory.ru:cv-en",
+      "displayName": "CV Grigory Druzhenkov (English)",
+      "type": "application/pdf",
+      "url": "https://druzhenkovgrigory.ru/cv-en.pdf",
+      "description": "Resume of Grigory Druzhenkov, fullstack developer — English version",
+      "representativeQueries": [
+        "fullstack developer resume",
+        "Grigory Druzhenkov CV",
+        "frontend react developer resume pdf"
+      ],
+      "capabilities": ["resume", "cv", "fullstack-developer"]
+    }
+  ]
+}
